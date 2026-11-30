@@ -1,4 +1,0 @@
-# ไฟล์ค่าลับ – ห้ามส่งต่อ ห้ามอัปโหลดขึ้น Drive/LINE/อีเมล หลังใส่ key แล้ว
-# วาง Anthropic API key ต่อจากเครื่องหมาย = (ไม่ต้องมีเว้นวรรคหรือเครื่องหมายคำพูด) แล้วบันทึกไฟล์
-# สร้าง key ได้ที่ https://console.anthropic.com → Settings → API Keys → Create Key
-ANTHROPIC_API_KEY=
