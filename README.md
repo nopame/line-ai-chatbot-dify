@@ -3,6 +3,13 @@
 ชุดไฟล์สำหรับให้ Claude ติดตั้งแชทบอท LINE OA ตอบคำถามสินค้าและบริษัท Jong Stit บน **Dify Cloud (แผนฟรี) + ปลั๊กอิน Line Bot** ให้อัตโนมัติ ไม่ต้องติดตั้งโปรแกรมหรือเขียนโค้ด (~30–45 นาที)
 
 ## สิ่งที่ต้องมีก่อนเริ่ม
+**ล็อกอินไว้ใน Chrome ก่อนวาง prompt (สำคัญ)**
+1. **บัญชี Google (Gmail)** ที่จะใช้สมัคร Dify และ Anthropic Console: เปิด https://accounts.google.com แล้วล็อกอินให้เรียบร้อย
+2. **LINE Official Account Manager**: เปิด https://manager.line.biz แล้วล็อกอินด้วยบัญชี LINE (ยืนยันในมือถือ) จนเห็นหน้ารายการบัญชี OA · ยังไม่มี LINE Business ID ให้กดสมัครด้วยบัญชี LINE ในหน้านี้ก่อน · LINE Developers Console ใช้บัญชีเดียวกันนี้
+
+ล็อกอินไว้ก่อน ระบบจะทำต่อได้ยาวโดยไม่ต้องหยุดรอ (ถ้า session หมดอายุระหว่างทาง ระบบจะหยุดให้ล็อกอินใหม่)
+
+**ต้องมี**
 - แอป **Claude Desktop** (แพ็กเกจ Claude แบบเสียเงิน) ที่ใช้แท็บ **Code** ได้
 - **Google Chrome** ที่ติดตั้งส่วนขยาย **Claude in Chrome** และเชื่อมกับ Claude Desktop แล้ว
 - **Gmail** 1 บัญชี (ใช้ล็อกอิน Dify และ Anthropic Console ด้วยปุ่ม Google)
@@ -34,7 +41,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 1. **Claude ถามยืนยันในแชท** เช่น "สร้าง LINE OA เลยไหม" · prompt เขียน **ความยินยอมล่วงหน้า** ไว้แล้ว ระบบจะทำต่อเองโดยไม่ถาม ยกเว้นเรื่องที่ต้องให้คุณทำเองเสมอ: ใส่รหัสผ่าน/OTP, จ่ายเงินหรืออัปเกรดแผน, ลบของ, แตะ LINE OA ตัวอื่น
 2. **หน้าต่างขออนุญาตของแอป** (Claude Desktop ขอแก้ไฟล์/รันคำสั่ง, Claude in Chrome ขอทำงานบนเว็บ) · prompt กดแทนคุณไม่ได้ ต้องตั้งเอง:
    - Claude Desktop แท็บ Code: เมื่อขึ้นหน้าต่างขออนุญาตครั้งแรก เลือกตัวเลือกอนุญาตตลอดสำหรับโฟลเดอร์/session นี้ หรือเลือกโหมดสิทธิ์ที่ไม่ต้องถามทุกครั้งในการตั้งค่าของแท็บ Code (ใช้เฉพาะกับโฟลเดอร์งานนี้)
-   - Claude in Chrome: เมื่อขอทำงานบนเว็บครั้งแรก เลือก "อนุญาตเสมอ" สำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `console.anthropic.com`
+   - Claude in Chrome: เมื่อขอทำงานบนเว็บครั้งแรก เลือก "อนุญาตเสมอ" สำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `console.anthropic.com`, `platform.claude.com`
 
 ## วิธีเรียกใช้ prompt
 1. สร้างโฟลเดอร์ว่าง 1 โฟลเดอร์บน Desktop เช่น `Line AI Chatbot`
@@ -48,8 +55,8 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
    |---|---|---|
    | เตรียม | ดาวน์โหลดชุดไฟล์จาก repo นี้ลงโฟลเดอร์ สร้าง `.env` | – |
    | 0 | ตรวจ Anthropic key | วาง key ใน `.env` ถ้ายังไม่มี |
-   | 1 | สร้าง LINE OA ใหม่ หรือใช้ตัวที่มีชื่อเดียวกันอยู่แล้ว แล้วตั้งค่า Messaging API / Webhook | ล็อกอิน LINE ยืนยันในมือถือ |
-   | 2 | สมัคร/ล็อกอิน Dify แผนฟรี | เลือกบัญชี Gmail |
+   | 1 | สร้าง LINE OA ใหม่ หรือใช้ตัวที่มีชื่อเดียวกันอยู่แล้ว แล้วตั้งค่า Messaging API / Webhook | – (ล็อกอินไว้แล้วก่อนเริ่ม · ถ้า session หมดอายุ ล็อกอินใหม่) |
+   | 2 | สมัคร/ล็อกอิน Dify แผนฟรี | เลือกบัญชี Gmail ในหน้าของ Google (ถ้าขอ) |
    | 3–6 | ใส่ key ใน Dify สร้างคลังความรู้ สร้าง Chatflow ทดสอบ แล้ว Publish | ลากไฟล์มาวาง ถ้าระบบอัปโหลดเองไม่ได้ |
    | 7 | ติดตั้งปลั๊กอิน Line Bot วาง Webhook URL ใน LINE แล้วกด Verify | – |
    | 8 | เปิด QR code ของ OA | สแกน แอดเพื่อน ลองแชท แล้วพิมพ์ **"ผ่าน"** |
