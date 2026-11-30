@@ -14,8 +14,6 @@
 3. เปิดไฟล์ prompt ที่เลือกใน repo นี้ (https://github.com/nopame/line-ai-chatbot-dify) คัดลอกทั้งหมด วางในช่องแชท แล้วกดส่ง
 4. ระบบจะดาวน์โหลดไฟล์ในชุดนี้ลงโฟลเดอร์เอง ถามหา Anthropic API key และพาทำจนบอทตอบใน LINE ได้
 
-repo นี้เป็น Private: ผู้ใช้ต้องมีบัญชี GitHub ที่ได้รับเชิญเป็น collaborator (Settings → Collaborators) ระบบจะพาล็อกอินแล้วดาวน์โหลดผ่านเบราว์เซอร์
-
 สิ่งที่ต้องมี: Claude แบบเสียเงิน (ใช้ Claude Desktop), Google Chrome, Gmail 1 บัญชี, มือถือที่มี LINE, Anthropic API key (ไม่มีระบบจะพาสร้าง)
 
 ## ไฟล์ในชุดนี้
