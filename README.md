@@ -4,7 +4,7 @@
 
 ## สิ่งที่ต้องมีก่อนเริ่ม
 **ล็อกอินไว้ใน Chrome ก่อนวาง prompt (สำคัญ)**
-1. **บัญชี Google (Gmail)** ที่จะใช้สมัคร Dify และ Anthropic Console: เปิด https://accounts.google.com แล้วล็อกอินให้เรียบร้อย
+1. **บัญชี Google (Gmail)** ที่จะใช้สมัคร Dify (และล็อกอิน OpenAI Platform ถ้าใช้ Google): เปิด https://accounts.google.com แล้วล็อกอินให้เรียบร้อย
 2. **LINE Official Account Manager**: เปิด https://manager.line.biz แล้วล็อกอินด้วยบัญชี LINE (ยืนยันในมือถือ) จนเห็นหน้ารายการบัญชี OA · ยังไม่มี LINE Business ID ให้กดสมัครด้วยบัญชี LINE ในหน้านี้ก่อน · LINE Developers Console ใช้บัญชีเดียวกันนี้
 
 ล็อกอินไว้ก่อน ระบบจะทำต่อได้ยาวโดยไม่ต้องหยุดรอ (ถ้า session หมดอายุระหว่างทาง ระบบจะหยุดให้ล็อกอินใหม่)
@@ -12,10 +12,9 @@
 **ต้องมี**
 - แอป **Claude Desktop** (แพ็กเกจ Claude แบบเสียเงิน) ที่ใช้แท็บ **Code** ได้
 - **Google Chrome** ที่ติดตั้งส่วนขยาย **Claude in Chrome** และเชื่อมกับ Claude Desktop แล้ว
-- **Gmail** 1 บัญชี (ใช้ล็อกอิน Dify และ Anthropic Console ด้วยปุ่ม Google)
+- **Gmail** 1 บัญชี (ใช้ล็อกอิน Dify ด้วยปุ่ม Google)
 - **มือถือที่มี LINE** (ใช้ล็อกอิน LINE OA Manager และทดสอบบอท)
-- **Anthropic API key** พร้อมเครดิต (ถ้ายังไม่มี ระบบจะพาไปสร้าง แต่การเติมเครดิตต้องทำเอง)
-- **OpenAI API key** (ไม่บังคับ แนะนำ) สำหรับ embedding ให้ค้นสินค้าภาษาไทยแม่นขึ้น วิธีสร้างแบบจำกัดสิทธิ์อยู่ใน `.env.example`
+- **OpenAI API key** พร้อมเครดิต: key เดียวใช้ทั้งตอบลูกค้าและค้นสินค้า (embedding ช่วยให้ค้นภาษาไทยแม่น) · ถ้ายังไม่มี ระบบจะพาสร้างแบบจำกัดสิทธิ์ (วิธีอยู่ใน `.env.example`) แต่การเติมเครดิต/ผูกบัตรต้องทำเอง
 
 ## ทำงานอย่างไร (Claude Desktop + Chrome)
 prompt นี้รันใน **Claude Desktop แท็บ Code** และให้ Claude คุม **Google Chrome ตัวจริงในเครื่อง** ผ่านส่วนขยาย **Claude in Chrome** (ไม่ได้ใช้เบราว์เซอร์ในแอป)
@@ -23,7 +22,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 | ส่วน | ทำอะไร |
 |---|---|
 | Claude Desktop แท็บ Code | รับ prompt · อ่าน/เขียนไฟล์ในโฟลเดอร์ (`Docs/`, `.env`, `dify-state.json`) · ดาวน์โหลด repo นี้ด้วย `curl` |
-| Chrome + Claude in Chrome | Claude เปิดแท็บใน Chrome แล้วกดและกรอกเองใน LINE OA Manager, LINE Developers, Dify, Anthropic Console |
+| Chrome + Claude in Chrome | Claude เปิดแท็บใน Chrome แล้วกดและกรอกเองใน LINE OA Manager, LINE Developers, Dify, OpenAI Platform |
 
 **ทำไมใช้ Chrome ตัวจริง:** ใช้การล็อกอิน Google / LINE / Dify ที่มีอยู่ใน Chrome ต่อได้ (ล็อกอินน้อยครั้ง) และตอนต้องล็อกอินหรือยืนยัน คุณทำในหน้าต่าง Chrome เดียวกับที่ Claude ทำงาน เห็นชัดว่ากำลังทำอะไร
 
@@ -41,7 +40,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 1. **Claude ถามยืนยันในแชท** เช่น "สร้าง LINE OA เลยไหม" · prompt เขียน **ความยินยอมล่วงหน้า** ไว้แล้ว ระบบจะทำต่อเองโดยไม่ถาม ยกเว้นเรื่องที่ต้องให้คุณทำเองเสมอ: ใส่รหัสผ่าน/OTP, จ่ายเงินหรืออัปเกรดแผน, ลบของ, แตะ LINE OA ตัวอื่น
 2. **หน้าต่างขออนุญาตของแอป** (Claude Desktop ขอแก้ไฟล์/รันคำสั่ง, Claude in Chrome ขอทำงานบนเว็บ) · prompt กดแทนคุณไม่ได้ ต้องตั้งเอง:
    - Claude Desktop แท็บ Code: เมื่อขึ้นหน้าต่างขออนุญาตครั้งแรก เลือกตัวเลือกอนุญาตตลอดสำหรับโฟลเดอร์/session นี้ หรือเลือกโหมดสิทธิ์ที่ไม่ต้องถามทุกครั้งในการตั้งค่าของแท็บ Code (ใช้เฉพาะกับโฟลเดอร์งานนี้)
-   - Claude in Chrome: เมื่อขอทำงานบนเว็บครั้งแรก เลือก "อนุญาตเสมอ" สำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `console.anthropic.com`, `platform.claude.com`
+   - Claude in Chrome: เมื่อขอทำงานบนเว็บครั้งแรก เลือก "อนุญาตเสมอ" สำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `platform.openai.com`
 
 ## วิธีเรียกใช้ prompt
 1. สร้างโฟลเดอร์ว่าง 1 โฟลเดอร์บน Desktop เช่น `Line AI Chatbot`
@@ -54,7 +53,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
    | ขั้น | ระบบทำ | คุณทำ |
    |---|---|---|
    | เตรียม | ดาวน์โหลดชุดไฟล์จาก repo นี้ลงโฟลเดอร์ สร้าง `.env` | – |
-   | 0 | ตรวจ Anthropic key | วาง key ใน `.env` ถ้ายังไม่มี |
+   | 0 | ตรวจ OpenAI key และเครดิต | วาง key ใน `.env` ถ้ายังไม่มี · เติมเครดิตถ้าไม่พอ |
    | 1 | สร้าง LINE OA ใหม่ หรือใช้ตัวที่มีชื่อเดียวกันอยู่แล้ว แล้วตั้งค่า Messaging API / Webhook | – (ล็อกอินไว้แล้วก่อนเริ่ม · ถ้า session หมดอายุ ล็อกอินใหม่) |
    | 2 | สมัคร/ล็อกอิน Dify แผนฟรี | เลือกบัญชี Gmail ในหน้าของ Google (ถ้าขอ) |
    | 3–6 | ใส่ key ใน Dify สร้างคลังความรู้ สร้าง Chatflow ทดสอบ แล้ว Publish | ลากไฟล์มาวาง ถ้าระบบอัปโหลดเองไม่ได้ |
@@ -86,7 +85,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 | `Docs/system-prompt.txt` | กฎหลักที่ห้ามฝ่าฝืน รูปแบบแนะนำสินค้า และคำถามที่พบบ่อย |
 | `Docs/ข้อความต้อนรับ.txt` | ข้อความทักทายเพื่อนใหม่ |
 | `Docs/ค่าตั้งและชุดทดสอบ.md` | ชื่อ OA โมเดล ชื่อแอป และชุดทดสอบ |
-| `.env.example` | แม่แบบไฟล์ค่าลับ (Anthropic key, OpenAI key สำหรับ embedding, LINE secret/token) ระบบจะคัดลอกเป็น `.env` ในเครื่อง (ไฟล์จริงไม่ขึ้น GitHub) · ไฟล์ขึ้นต้นด้วยจุดอาจถูกซ่อนในเครื่อง |
+| `.env.example` | แม่แบบไฟล์ค่าลับ (OpenAI API key, LINE secret/token) ระบบจะคัดลอกเป็น `.env` ในเครื่อง (ไฟล์จริงไม่ขึ้น GitHub) · ไฟล์ขึ้นต้นด้วยจุดอาจถูกซ่อนในเครื่อง |
 
 ## ความปลอดภัย
 - **ห้าม commit `.env` หรือ API key / token ใด ๆ** (กันไว้ใน `.gitignore` แล้ว)
