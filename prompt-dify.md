@@ -15,7 +15,7 @@
 - ไฟล์ในเครื่อง: ดาวน์โหลดชุดไฟล์จาก repo, แตก zip, สร้าง/แก้/ย้ายไฟล์ในโฟลเดอร์ที่เปิดอยู่, เขียนค่าลงไฟล์ `.env` และ `dify-state.json`, รันคำสั่ง `curl` เพื่อตรวจ key และ webhook
 - LINE: สมัคร LINE Business ID ด้วยบัญชี LINE ของฉัน, สร้าง LINE Official Account ทดสอบแผนฟรี, กดยอมรับข้อตกลงของ LINE Official Account และ Messaging API, สร้าง Provider, เปิด Messaging API, เปลี่ยนค่าตั้งการตอบกลับ, ออก Channel access token, ตั้ง Webhook URL และกด Verify
 - Dify: สมัคร/ล็อกอินแผนฟรีด้วยปุ่ม Google, กรอกข้อมูล workspace, ติดตั้งปลั๊กอิน OpenAI / Line Bot, ใส่ key, สร้างคลังความรู้และอัปโหลดไฟล์ใน `Docs/`, สร้าง แก้ ทดสอบ และ Publish แอป, สร้าง Endpoint
-- OpenAI Platform: สร้าง project "jongstit-line-bot" และ API key แบบจำกัดสิทธิ์ถ้ายังไม่มี
+- OpenAI Platform: สร้าง project "line-ai-chatbot-dify" และ API key แบบจำกัดสิทธิ์ถ้ายังไม่มี
 - กดปุ่มยืนยัน ส่งฟอร์ม และยอมรับข้อตกลงที่เกิดขึ้นระหว่างทำสิ่งข้างบน
 
 **ยังต้องหยุดให้ฉันเสมอ (ความยินยอมนี้ไม่ครอบคลุม):** พิมพ์รหัสผ่าน/OTP/ยืนยันตัวตน, ใส่บัตรหรือจ่ายเงิน/อัปเกรดแผน, ลบอะไรก็ตาม, แตะ LINE OA ตัวอื่นที่ไม่ได้ระบุ, ทำงานบนเว็บนอกรายการ
@@ -75,7 +75,7 @@
 
 **ขั้น 0 · ตรวจความพร้อม**
 1. ไฟล์ใน `Docs/` ครบ 9 ไฟล์ · เครื่องมือเบราว์เซอร์ใช้ได้ (ไม่ได้ให้พาเปิด Claude in Chrome ทีละขั้น)
-2. อ่าน `OPENAI_API_KEY=` จาก `.env` · มี + มี `curl` → ตรวจด้วย `GET https://api.openai.com/v1/models` (header `Authorization: Bearer <key>`) ผ่านแล้วไปต่อทันที · ไม่มี `curl` → ไปตรวจตอนใส่ใน Dify (ขั้น 3) · ไม่มี key/ใช้ไม่ได้ → หยุดบอกสาเหตุ เปิดไฟล์ `.env` ให้ฉันวาง · ถ้าฉันยังไม่มี key: เปิด https://platform.openai.com/settings/organization/api-keys (ล็อกอินด้วย Google ถ้าขอ หยุดให้ฉันเลือกบัญชี) → ถ้ายังไม่มี project "jongstit-line-bot" ให้สร้างที่หน้า Projects → Create new secret key: ชื่อ "dify-line-bot", Project = jongstit-line-bot, วันหมดอายุ = ไม่หมดอายุ, Permissions = Restricted โดยเปิด List models = Read และใน Model capabilities เปิด Chat completions = Request, Responses = Write, Embeddings = Request (นอกนั้น None) → กดสร้าง → **อ่าน key จากหน้าต่างแล้วเขียนลง `.env` ทันทีก่อนทำอย่างอื่นในแท็บนั้น** (หน้าต่างแสดง key ครั้งเดียว · ห้ามแสดงในแชท) · ตรวจเครดิตที่ Billing → Credit grants แล้วบอกฉันยอดคงเหลือและวันหมดอายุ · การเติมเครดิตและผูกบัตรให้ฉันทำเอง · แล้วตรวจใหม่จนผ่าน
+2. อ่าน `OPENAI_API_KEY=` จาก `.env` · มี + มี `curl` → ตรวจด้วย `GET https://api.openai.com/v1/models` (header `Authorization: Bearer <key>`) ผ่านแล้วไปต่อทันที · ไม่มี `curl` → ไปตรวจตอนใส่ใน Dify (ขั้น 3) · ไม่มี key/ใช้ไม่ได้ → หยุดบอกสาเหตุ เปิดไฟล์ `.env` ให้ฉันวาง · ถ้าฉันยังไม่มี key: เปิด https://platform.openai.com/settings/organization/api-keys (ล็อกอินด้วย Google ถ้าขอ หยุดให้ฉันเลือกบัญชี) → ถ้ายังไม่มี project "line-ai-chatbot-dify" ให้สร้างที่หน้า Projects → Create new secret key: ชื่อ "dify-line-bot", Project = line-ai-chatbot-dify, วันหมดอายุ = ไม่หมดอายุ, Permissions = Restricted โดยเปิด List models = Read และใน Model capabilities เปิด Chat completions = Request, Responses = Write, Embeddings = Request (นอกนั้น None) → กดสร้าง → **อ่าน key จากหน้าต่างแล้วเขียนลง `.env` ทันทีก่อนทำอย่างอื่นในแท็บนั้น** (หน้าต่างแสดง key ครั้งเดียว · ห้ามแสดงในแชท) · ตรวจเครดิตที่ Billing → Credit grants แล้วบอกฉันยอดคงเหลือและวันหมดอายุ · การเติมเครดิตและผูกบัตรให้ฉันทำเอง · แล้วตรวจใหม่จนผ่าน
 ผ่านเมื่อ: ไฟล์ครบ เบราว์เซอร์ใช้ได้ มี key
 
 **ขั้น 1 · LINE OA (สมัคร/สร้าง/ตั้งค่า ให้อัตโนมัติ หยุดแค่ให้ฉันล็อกอิน LINE)**
