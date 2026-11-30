@@ -9,6 +9,24 @@
 - **มือถือที่มี LINE** (ใช้ล็อกอิน LINE OA Manager และทดสอบบอท)
 - **Anthropic API key** พร้อมเครดิต (ถ้ายังไม่มี ระบบจะพาไปสร้าง แต่การเติมเครดิตต้องทำเอง)
 
+## ทำงานอย่างไร (Claude Desktop + Chrome)
+prompt นี้รันใน **Claude Desktop แท็บ Code** และให้ Claude คุม **Google Chrome ตัวจริงในเครื่อง** ผ่านส่วนขยาย **Claude in Chrome** (ไม่ได้ใช้เบราว์เซอร์ในแอป)
+
+| ส่วน | ทำอะไร |
+|---|---|
+| Claude Desktop แท็บ Code | รับ prompt · อ่าน/เขียนไฟล์ในโฟลเดอร์ (`Docs/`, `ค่าลับ.txt`, `dify-state.json`) · ดาวน์โหลด repo นี้ด้วย `curl` |
+| Chrome + Claude in Chrome | Claude เปิดแท็บใน Chrome แล้วกดและกรอกเองใน LINE OA Manager, LINE Developers, Dify, Anthropic Console |
+
+**ทำไมใช้ Chrome ตัวจริง:** ใช้การล็อกอิน Google / LINE / Dify ที่มีอยู่ใน Chrome ต่อได้ (ล็อกอินน้อยครั้ง) และตอนต้องล็อกอินหรือยืนยัน คุณทำในหน้าต่าง Chrome เดียวกับที่ Claude ทำงาน เห็นชัดว่ากำลังทำอะไร
+
+**เตรียมก่อนเริ่ม**
+1. ติดตั้งส่วนขยาย Claude in Chrome แล้วล็อกอินด้วยบัญชี Claude เดียวกับใน Claude Desktop
+2. เปิด Chrome ค้างไว้ตลอดการติดตั้ง Claude จะเปิดแท็บใหม่ทำงานเอง
+
+**ถ้าเชื่อม Chrome ไม่ได้:** prompt มีทางสำรองคือพาคุณกดเองทีละขั้นพร้อมภาพหน้าจอจนจบ
+
+**ใช้ Claude in Chrome อย่างเดียว (ไม่ใช้ Claude Desktop) ได้ไหม:** ได้แต่ไม่แนะนำ เพราะ Claude in Chrome อ่านไฟล์ในเครื่องไม่ได้ จึงดาวน์โหลดชุดไฟล์ จำสถานะเพื่อทำต่อ และเก็บ key ลงไฟล์เองไม่ได้ คุณต้องลากไฟล์และวาง key เองหลายครั้ง
+
 ## วิธีเรียกใช้ prompt
 1. สร้างโฟลเดอร์ว่าง 1 โฟลเดอร์บน Desktop เช่น `Line AI Chatbot`
 2. เปิด Claude Desktop → แท็บ **Code** → เลือกโฟลเดอร์นั้นเป็นโฟลเดอร์ทำงาน
