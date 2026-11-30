@@ -3,13 +3,17 @@ LINE AI Chatbot – Jong Stit (Dify)
 0) ก่อนเริ่ม ล็อกอินไว้ใน Chrome ให้เรียบร้อย:
    - บัญชี Google (Gmail) ที่ https://accounts.google.com
    - LINE Official Account Manager ที่ https://manager.line.biz (ล็อกอินด้วยบัญชี LINE ยืนยันในมือถือ)
+   - LINE Developers ที่ https://developers.line.biz/console (บัญชี LINE เดียวกัน)
+   - Dify ที่ https://cloud.dify.ai (ปุ่ม Google จนเห็นหน้าสตูดิโอ)
+   - ใส่ OPENAI_API_KEY ใน .env
+   ครบแล้วระบบทำเองจนจบ หยุดให้คุณแค่ 2 ครั้ง: วางค่าลับ 3 ค่าในจุดเดียว และทดสอบในมือถือ
 1) สร้างโฟลเดอร์ว่างบน Desktop เช่น "Line AI Chatbot"
 2) เปิดแอป Claude Desktop > แท็บ Code > เลือกโฟลเดอร์นั้น (เชื่อม Claude in Chrome ไว้)
    Claude จะทำงานบนเว็บผ่าน Google Chrome ตัวจริงในเครื่อง (ส่วนขยาย Claude in Chrome) ไม่ใช่เบราว์เซอร์ในแอป
    ติดตั้งส่วนขยาย ล็อกอินบัญชี Claude เดียวกัน และเปิด Chrome ค้างไว้ตลอดการติดตั้ง
-   เตรียม Gmail 1 บัญชี และมือถือที่มี LINE
+   เตรียมมือถือที่มี LINE
 3) เปิด prompt-dify.md คัดลอกข้อความทั้งหมด วางในช่องแชท แล้วกดส่ง
-4) ทำตามที่ Claude บอก (ล็อกอิน / กดยืนยัน / ทดสอบในมือถือ) จนบอทตอบใน LINE ได้
+4) ทำตามที่ Claude บอก (วางค่าลับ / ทดสอบในมือถือ) จนบอทตอบใน LINE พร้อมการ์ดสินค้า
 
 ชื่อ LINE OA / ชื่อบอท / เพศ (ไม่บังคับ): กรอกใน .env บรรทัด LINE_OA_NAME= / BOT_NAME= / BOT_GENDER= · เว้นว่าง = ค่าเริ่มต้น
 OpenAI API key (จำเป็น ใช้ทั้งตอบลูกค้าและค้นสินค้า): วางใน .env หลัง OPENAI_API_KEY= · ถ้ายังไม่มี ระบบจะพาสร้าง วิธีอยู่ใน .env.example
