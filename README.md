@@ -11,7 +11,7 @@
 ## วิธีใช้
 1. สร้างโฟลเดอร์ว่าง 1 โฟลเดอร์บน Desktop เช่น `Line AI Chatbot`
 2. เปิด Claude Desktop → แท็บ Code → เลือกโฟลเดอร์นั้น (เชื่อม Claude in Chrome ไว้)
-3. เปิดไฟล์ prompt ที่เลือกใน repo นี้ (https://github.com/nopame/lineoa-ai-chatbot) คัดลอกทั้งหมด วางในช่องแชท แล้วกดส่ง
+3. เปิดไฟล์ prompt ที่เลือกใน repo นี้ (https://github.com/nopame/line-ai-chatbot-dify) คัดลอกทั้งหมด วางในช่องแชท แล้วกดส่ง
 4. ระบบจะดาวน์โหลดไฟล์ในชุดนี้ลงโฟลเดอร์เอง ถามหา Anthropic API key และพาทำจนบอทตอบใน LINE ได้
 
 สิ่งที่ต้องมี: Claude แบบเสียเงิน (ใช้ Claude Desktop), Google Chrome, Gmail 1 บัญชี, มือถือที่มี LINE, Anthropic API key (ไม่มีระบบจะพาสร้าง)
