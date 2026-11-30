@@ -1,10 +1,7 @@
 # ค่าลับ – ห้ามขึ้น GitHub
 ค่าลับ.txt
-.dev.vars
 .env
 # ไฟล์ที่ระบบสร้างตอนติดตั้ง (แต่ละเครื่องมีของตัวเอง)
-jongstit-line-bot/
-jongstit-line-bot-*/
 dify-state.json
 สรุปการติดตั้ง-Dify.md
 # ไฟล์ชั่วคราว
