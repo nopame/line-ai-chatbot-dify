@@ -244,8 +244,7 @@ dsl={
             edge2(I,K,'if-else','knowledge-retrieval','false'),edge(K,L,'knowledge-retrieval','llm'),edge(L,B,'llm','code'),edge(B,C,'code','code'),edge(C,V,'code','assigner'),edge(V,A,'assigner','answer')],
    'nodes':[
     node(S,80,{'type':'start','title':'Start','desc':'','selected':False,'variables':[
-      {'variable':'displayName','label':'displayName','type':'text-input','required':False,'max_length':256,'options':[]},
-      {'variable':'image','label':'image','type':'file','required':False,'allowed_file_types':['image'],'allowed_file_upload_methods':['local_file','remote_url'],'allowed_file_extensions':[],'options':[]}]}),
+      {'variable':'displayName','label':'displayName','type':'text-input','required':False,'max_length':256,'options':[]}]}),  # ยังไม่รองรับรูปจากลูกค้า
     node(I,380,{'type':'if-else','title':'ดูเพิ่ม?','desc':'ข้อความจากปุ่มดูเพิ่ม → แบ่งหน้าโดยไม่ใช้ AI','selected':False,
       'cases':[{'case_id':'true','logical_operator':'or','conditions':[
         {'id':'c1','varType':'string','variable_selector':['sys','query'],'comparison_operator':'start with','value':'ดูเพิ่ม'},
@@ -269,7 +268,7 @@ dsl={
       'prompt_template':[{'id':'sys-1','role':'system','text':system}],
       'context':{'enabled':True,'variable_selector':[K,'result']},
       'memory':{'window':{'enabled':True,'size':10},'query_prompt_template':'{{#sys.query#}}','role_prefix':{'user':'','assistant':''}},
-      'vision':{'enabled':True,'configs':{'variable_selector':[S,'image'],'detail':'low'}},'variables':[]}),  # รูปที่ลูกค้าส่ง (ปลั๊กอินส่งเข้าตัวแปร image)
+      'vision':{'enabled':False},'variables':[]}),  # ยังไม่รองรับรูปจากลูกค้า (ตัดออกเพื่อให้ติดตั้งเร็ว)
     nodey(B,1280,420,{'type':'code','title':'Build Cards','desc':'สร้างการ์ดจากข้อมูลจริงตามรหัสที่โมเดลเลือก','selected':False,'code_language':'python3','code':BUILD_CODE,
       'variables':[{'variable':'text','value_selector':[L,'text']},{'variable':'result','value_selector':[K,'result']},{'variable':'shown','value_selector':['conversation','shown_codes']},{'variable':'query','value_selector':['sys','query']}],
       'outputs':{'text':{'type':'string','children':None}}}),
