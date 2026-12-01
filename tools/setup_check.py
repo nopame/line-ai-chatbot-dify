@@ -126,7 +126,7 @@ def cmd_env():
     cur = load_env()
     for k in SECRETS:
         say('OK' if cur.get(k) else 'WARN', f'{k} {mask(cur.get(k))}')
-    for k in ('LINE_OA_NAME', 'BOT_NAME', 'BOT_GENDER', 'AI_MODEL', 'EMBEDDING_MODEL'):
+    for k in ('GOOGLE_EMAIL', 'LINE_OA_NAME', 'BOT_NAME', 'BOT_GENDER', 'AI_MODEL', 'EMBEDDING_MODEL'):
         say('OK', f'{k}={cur.get(k) or "(ว่าง ใช้ค่าเริ่มต้น)"}')
     return 0
 
