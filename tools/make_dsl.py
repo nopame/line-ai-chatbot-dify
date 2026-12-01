@@ -269,7 +269,7 @@ dsl={
       'prompt_template':[{'id':'sys-1','role':'system','text':system}],
       'context':{'enabled':True,'variable_selector':[K,'result']},
       'memory':{'window':{'enabled':True,'size':10},'query_prompt_template':'{{#sys.query#}}','role_prefix':{'user':'','assistant':''}},
-      'vision':{'enabled':False},'variables':[]}),
+      'vision':{'enabled':True,'configs':{'variable_selector':[S,'image'],'detail':'low'}},'variables':[]}),  # รูปที่ลูกค้าส่ง (ปลั๊กอินส่งเข้าตัวแปร image)
     nodey(B,1280,420,{'type':'code','title':'Build Cards','desc':'สร้างการ์ดจากข้อมูลจริงตามรหัสที่โมเดลเลือก','selected':False,'code_language':'python3','code':BUILD_CODE,
       'variables':[{'variable':'text','value_selector':[L,'text']},{'variable':'result','value_selector':[K,'result']},{'variable':'shown','value_selector':['conversation','shown_codes']},{'variable':'query','value_selector':['sys','query']}],
       'outputs':{'text':{'type':'string','children':None}}}),
