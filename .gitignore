@@ -10,3 +10,7 @@ dify-state.json
 .DS_Store
 Thumbs.db
 jong-stit-line-bot.yml
+dsl-*.yml
+repo.zip
+linebot_cards.difypkg
+__pycache__/
