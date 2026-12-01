@@ -151,8 +151,8 @@
 ### B7. Chatflow (นำเข้า DSL)
 สร้างไฟล์: `python3 tools/make_dsl.py <ID คลังสินค้า> <ID คลังเอกสาร> dsl-app.yml` (ID ดูจาก URL `/datasets/<id>/…`) · ยังไม่มีคลัง: `python3 tools/make_dsl.py - - dsl-nokb.yml` (นำเข้าแอปก่อนเพื่อให้เลือกใน endpoint ได้ แล้วนำเข้าทับเมื่อมีคลัง · แอปและ endpoint คงเดิม)
 สตูดิโอ (`/apps`) → **นำเข้าแอป** → จากไฟล์ → อัปโหลด → **สร้าง** · แก้ภายหลัง: ⋯ ข้างชื่อแอป → **นำเข้า DSL** (ทับของเดิม) → ในหน้าดูตัวอย่างกด ↻ เริ่มบทสนทนาใหม่
-ค่าที่ไฟล์ตั้งให้: Start (`displayName` ข้อความ, `image` ไฟล์รูป ไม่บังคับ) → IF/ELSE "ดูเพิ่ม?" (ข้อความขึ้นต้น "ดูเพิ่ม" หรือ "More:")
-- ไม่ใช่: Knowledge Retrieval (2 คลัง, Top K 12, ถ่วงน้ำหนัก 0.7/0.3) → LLM (OpenRouter `AI_MODEL` ค่าเริ่มต้น `openai/gpt-6-luna`, temperature 0.3, Context = result, memory 10, Vision เปิด ตัวแปร Start/image detail low, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Build Cards → Collect Codes → Save Shown → Answer
+ค่าที่ไฟล์ตั้งให้: Start (`displayName` ข้อความ · ไม่มีตัวแปรรูป: ยังไม่รองรับรูปจากลูกค้า) → IF/ELSE "ดูเพิ่ม?" (ข้อความขึ้นต้น "ดูเพิ่ม" หรือ "More:")
+- ไม่ใช่: Knowledge Retrieval (2 คลัง, Top K 12, ถ่วงน้ำหนัก 0.7/0.3) → LLM (OpenRouter `AI_MODEL` ค่าเริ่มต้น `openai/gpt-6-luna`, temperature 0.3, Context = result, memory 10, Vision ปิด, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Build Cards → Collect Codes → Save Shown → Answer
 - ใช่: Clean Query → Retrieve More (คลังสินค้า Top K 50 · Dify จำกัดจริงที่ 10) → Next Page (5 รายการถัดไป จากผลค้น + รายการสินค้าที่ฝังในแอป · ไม่ใช้ AI) → Save Shown (More) → Answer (More)
 - ตัวแปรบทสนทนา `shown_codes` (รหัสที่แสดงแล้ว · ล้างเมื่อเปลี่ยนหัวข้อ)
 Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **ตีพิมพ์**
@@ -169,8 +169,8 @@ Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **�
 | Channel Access Token | ✔ | **ผู้ใช้วางเอง** (แท็บ Messaging API ล่างสุด) |
 | Dify API Key | – | เว้นว่าง |
 | Dify API URL | – | `https://api.dify.ai/v1` (ค่าเริ่มต้น) |
-| Image Variable Name | – | `image` (ค่าเริ่มต้นคือ `img` **ต้องแก้**ให้ตรงกับ Start) |
-| Image Prompt | – | `ช่วยดูผ้าในรูปนี้ แล้วแนะนำผ้าที่ใกล้เคียง` |
+| Image Variable Name | – | ค่าเริ่มต้น (ไม่ใช้) |
+| Image Prompt | – | **ลบให้ว่าง** (ยังไม่รองรับรูป · ว่าง = ปลั๊กอินไม่ส่งรูปเข้าบอท ลูกค้าส่งรูปมา แอดมินตอบเองในแชท OA) |
 | Markdown to FlexMessage | – | False |
 | Product Card Button Label | – | `ดูสินค้า` (ใช้เมื่อเปิด Show Button) |
 | Product Card Template | – | **`list`** (ข้อความเดียว 5 แถว + ปุ่มดูเพิ่ม · `carousel` = การ์ดเลื่อนข้าง) |

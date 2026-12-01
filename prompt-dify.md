@@ -71,7 +71,7 @@
 ## 4. ระบบที่ต้องได้
 ```
 ลูกค้า → LINE → ปลั๊กอิน Line Bot (Product Cards) nopame/linebot_cards (endpoint jongstit-line-cards) → Chatflow "Jong Stit LINE Bot"
-  Start (displayName, image) → IF "ดูเพิ่ม?"
+  Start (displayName) → IF "ดูเพิ่ม?"
    ├ ไม่ใช่: Knowledge Retrieval (คลัง "Jong Stit สินค้า" + "Jong Stit เอกสาร", Top K 12) → LLM (OpenRouter AI_MODEL · ตั้งค่าบอท + system-prompt + <context>
    │        · ความจำ 10 · temperature 0.3 · เขียนแค่รหัสสินค้า) → Build Cards (ชื่อ/รูป/ลิงก์จากข้อมูลจริง ตัดรหัสปลอม เติมให้ครบ 5)
    │        → Collect Codes + Save Shown (ตัวแปร shown_codes) → Answer
@@ -129,7 +129,7 @@
 **A4 · จุดหยุดเดียว: วางค่าลับ 3 ค่า** (Claude กรอกเองไม่ได้ ดูหัวข้อ 2)
 เตรียมให้ครบก่อนหยุด:
 - **แท็บ A (Dify ผู้ให้บริการโมเดล → การ์ด OpenRouter):** **เพิ่มคีย์ API** (หรือ ตั้งค่า) → กรอกชื่อข้อมูลรับรอง `dify-line-bot` · ช่องอื่นค่าเริ่มต้น (B2)
-- **แท็บ B (Dify ปลั๊กอิน Line Bot (Product Cards) → ปลายทาง +):** กรอกทุกช่องตาม B8 ยกเว้นค่าลับ · ไฮไลต์: Endpoint Name `jongstit-line-cards` · Image Variable Name `image` (ค่าเริ่มต้น `img` ต้องแก้) · Product Card Template **`list`** · List Template Header `ผ้าแนะนำ · {count} รายการ` · More Label `ดูเพิ่ม` · More Message `ดูเพิ่ม: {query}` · Welcome Message จาก `Docs/ข้อความต้อนรับ.txt` (`BOT_GENDER` = หญิง เปลี่ยน "ครับ" เป็น "ค่ะ") · **App = Jong Stit LINE Bot**
+- **แท็บ B (Dify ปลั๊กอิน Line Bot (Product Cards) → ปลายทาง +):** กรอกทุกช่องตาม B8 ยกเว้นค่าลับ · ไฮไลต์: Endpoint Name `jongstit-line-cards` · **Image Prompt ลบให้ว่าง** (ไม่รองรับรูป · ปลั๊กอินจะไม่ส่งรูปเข้าบอท) · Product Card Template **`list`** · List Template Header `ผ้าแนะนำ · {count} รายการ` · More Label `ดูเพิ่ม` · More Message `ดูเพิ่ม: {query}` · Welcome Message จาก `Docs/ข้อความต้อนรับ.txt` (`BOT_GENDER` = หญิง เปลี่ยน "ครับ" เป็น "ค่ะ") · **App = Jong Stit LINE Bot**
 - **เปิดไฟล์ `.env`** ให้ฉันในโปรแกรมแก้ข้อความ (ค่าลับทั้ง 3 อยู่ในไฟล์นี้แล้ว) · แท็บ C (LINE Developers `…/channel/<channelId>/basics`) เปิดไว้เป็นทางสำรอง
 แล้วหยุดบอกฉันแบบนี้ (ใส่ชื่อแท็บจริง):
 ```
@@ -157,7 +157,7 @@
 **B3 · สร้างไฟล์แอปพร้อม ID คลัง** `python3 tools/make_dsl.py <ID คลังสินค้า> <ID คลังเอกสาร> dsl-app.yml`
 ผ่านเมื่อ: ได้ไฟล์ และ `grep` เจอ ID คลังทั้ง 2 และชื่อ `AI_MODEL`
 
-**B4 · นำเข้าทับ + Publish** เปิดแอป → ⋯ ข้างชื่อแอป → **นำเข้า DSL** → อัปโหลด `dsl-app.yml` → ยืนยัน (แอปและ endpoint เดิม ไม่ต้องวางค่าลับใหม่) → ตรวจ Knowledge Retrieval มี 2 คลัง · LLM ใช้รุ่น `AI_MODEL` (ถ้ามีช่อง reasoning effort ให้ตั้งต่ำสุด/ปิด) · **Vision เปิดอยู่ ตัวแปร = Start / image** (ถ้าสวิตช์ Vision หายหรือกดไม่ได้ = Dify ไม่รู้ว่ารุ่นนี้ดูรูปได้ → หัวข้อ 7) → **ตีพิมพ์** → **เผยแพร่การอัปเดต**
+**B4 · นำเข้าทับ + Publish** เปิดแอป → ⋯ ข้างชื่อแอป → **นำเข้า DSL** → อัปโหลด `dsl-app.yml` → ยืนยัน (แอปและ endpoint เดิม ไม่ต้องวางค่าลับใหม่) → ตรวจ Knowledge Retrieval มี 2 คลัง · LLM ใช้รุ่น `AI_MODEL` (ถ้ามีช่อง reasoning effort ให้ตั้งต่ำสุด/ปิด) → **ตีพิมพ์** → **เผยแพร่การอัปเดต**
 ผ่านเมื่อ: แถบ "การดำเนินการสำเร็จ"
 
 **B5 · ทดสอบ** (`Docs/ค่าตั้งและชุดทดสอบ.md`)
@@ -209,7 +209,6 @@
 | ปลั๊กอินค้าง "starting" | ทำ TASK อื่นก่อน · เกิน 6 นาที รีเฟรชหน้า | ติดตั้งใหม่จากไฟล์ `linebot_cards.difypkg` |
 | ติดตั้งปลั๊กอินจากไฟล์แล้ว "read group: is a directory" | ใช้ไฟล์จาก GitHub release (zip ไม่มี entry โฟลเดอร์) | ติดตั้งผ่านเมนู GitHub |
 | Dify ไม่เห็นรุ่นที่ตั้งไว้ | พิมพ์ค้นชื่อรุ่นในช่องเลือกโมเดล · ไม่มี → เพิ่มรุ่นเองในการ์ด OpenRouter (เพิ่มโมเดล · ชื่อตาม `AI_MODEL`) | เปลี่ยน `AI_MODEL` เป็นรุ่นสำรอง → สร้าง DSL ใหม่ |
-| ส่งรูปแล้วบอทไม่พูดถึงรูป / สวิตช์ Vision ในโหนด LLM หายหรือกดไม่ได้ | การ์ด OpenRouter → โมเดล → เพิ่มรุ่น `AI_MODEL` เองโดยเปิด "Vision support" → นำเข้า DSL ใหม่ | เปลี่ยน `AI_MODEL` เป็นรุ่นสำรองที่ Dify ระบุว่าดูรูปได้ |
 | บอทตอบช้า (รุ่นแบบคิดก่อนตอบ) | ในโหนด LLM ตั้ง reasoning effort ต่ำสุด/ปิด | เปลี่ยน `AI_MODEL` เป็นรุ่นสำรอง |
 | อัปโหลดหลายไฟล์ไม่ได้ | Sandbox ได้ครั้งละ 1 ไฟล์ (งานนี้ใช้คลังละไฟล์เดียวอยู่แล้ว) | – |
 | คลังเอกสารได้ชิ้นสั้นมาก (หัวข้อแยกจากเนื้อหา) | ตัวคั่น `\n## ` แทนโหมดอัตโนมัติ | เอกสาร → ⋯ → การตั้งค่าก้อน แก้แล้วประมวลผลใหม่ |
