@@ -1,7 +1,7 @@
 """สร้างไฟล์ DSL ของ Chatflow "Jong Stit LINE Bot" สำหรับนำเข้า Dify (สตูดิโอ → นำเข้าแอป)
 ใช้: python3 tools/make_dsl.py <KB_สินค้า_ID> <KB_เอกสาร_ID> [ไฟล์ผลลัพธ์]
     ยังไม่มีคลังความรู้ (นำเข้าแอปก่อน แล้วค่อยนำเข้าทับเมื่อมีคลัง): python3 tools/make_dsl.py - -
-อ่าน BOT_NAME / BOT_GENDER จาก .env (เว้นว่างใช้ค่าเริ่มต้น) · รวม Docs/ตั้งค่าบอท.md + Docs/system-prompt.txt เป็น SYSTEM
+อ่าน BOT_NAME / BOT_GENDER / AI_MODEL / EMBEDDING_MODEL จาก .env (เว้นว่างใช้ค่าเริ่มต้น) · รวม Docs/ตั้งค่าบอท.md + Docs/system-prompt.txt เป็น SYSTEM
 ต้องมี: pip install pyyaml
 """
 import yaml, sys, os, json, re
@@ -15,15 +15,15 @@ if os.path.exists(os.path.join(ROOT,'.env')):
 BOT_NAME=env.get('BOT_NAME') or 'ผู้ช่วย AI ของ Jong Stit'
 BOT_GENDER=env.get('BOT_GENDER') or 'ชาย'
 if len(sys.argv)<3: sys.exit(__doc__)
-# โมเดลและผู้ให้บริการ: อ่านจาก Docs/ค่าตั้งและชุดทดสอบ.md (ค่าเริ่มต้น OpenRouter)
+# โมเดล: .env (AI_MODEL / EMBEDDING_MODEL) → Docs/ค่าตั้งและชุดทดสอบ.md → ค่าในไฟล์นี้ · ผู้ให้บริการ: Docs (ค่าเริ่มต้น OpenRouter)
 CFG={}
 for line in open(docs+'ค่าตั้งและชุดทดสอบ.md',encoding='utf-8'):
     m=re.match(r'\|\s*(ai_provider|ai_model|embedding_model)\s*\|\s*([^|]+?)\s*\|',line)
     if m: CFG[m.group(1)]=m.group(2)
 PROVIDERS={'openrouter':'langgenius/openrouter/openrouter','openai':'langgenius/openai/openai'}
 PROVIDER=PROVIDERS.get(CFG.get('ai_provider','OpenRouter').strip().lower(),'langgenius/openrouter/openrouter')
-AI_MODEL=CFG.get('ai_model') or 'openai/gpt-4.1-mini'
-EMB_MODEL=CFG.get('embedding_model') or 'openai/text-embedding-3-small'
+AI_MODEL=env.get('AI_MODEL') or CFG.get('ai_model') or 'openai/gpt-6-luna'
+EMB_MODEL=env.get('EMBEDDING_MODEL') or CFG.get('embedding_model') or 'openai/text-embedding-3-small'
 
 bot=open(docs+'ตั้งค่าบอท.md',encoding='utf-8').read().splitlines()
 # ตัดบรรทัดคำอธิบายสำหรับคน (บรรทัด 2-3 และย่อหน้าในวงเล็บที่อธิบาย .env)
