@@ -49,9 +49,9 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
    - Claude in Chrome: เมื่อขอทำงานบนเว็บครั้งแรก เลือก "อนุญาตเสมอ" สำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `entry.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `openrouter.ai`
 
 ## วิธีเรียกใช้ prompt
-1. สร้างโฟลเดอร์ว่าง 1 โฟลเดอร์บน Desktop เช่น `Line AI Chatbot`
-2. เปิด Claude Desktop → แท็บ **Code** → เลือกโฟลเดอร์นั้นเป็นโฟลเดอร์ทำงาน
-3. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ข้อความในกรอบ** (prompt เริ่มต้น 3 ข้อ) · ระบบจะดาวน์โหลดชุดไฟล์แล้วทำตาม [`prompt-dify.md`](prompt-dify.md) (prompt ชุดใหญ่) ต่อเอง · จะวาง `prompt-dify.md` ทั้งไฟล์แทนก็ได้ผลเหมือนกัน
+1. เปิด Claude Desktop → แท็บ **Code** → เลือกโฟลเดอร์ **Desktop** เป็นโฟลเดอร์ทำงาน
+2. (แนะนำ) ถ้ามี OpenRouter key แล้ว: สร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop แล้ววางไฟล์ `.env` ที่ใส่ key ไว้ข้างใน (ไม่ได้ทำไว้ ระบบสร้างให้แล้วหยุดรอให้วาง)
+3. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ข้อความในกรอบ** (prompt เริ่มต้น 5 ข้อ) · ระบบจะสร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop โหลด repo ลงไป แล้วทำตาม [`prompt-dify.md`](prompt-dify.md) (prompt ชุดใหญ่) ต่อเอง
 4. วางในช่องแชทของ Claude Desktop แล้วกดส่ง **ครั้งเดียว**
 5. ไม่มีคำถามตอนเริ่ม ระบบใช้บัญชีที่ล็อกอินอยู่ใน Chrome
 6. จากนั้นระบบทำต่อเองตามลำดับ:
@@ -90,7 +90,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 ## ไฟล์ในชุดนี้
 | ไฟล์ | คืออะไร |
 |---|---|
-| `prompt-start.md` | **prompt เริ่มต้น (สั้น)** วางใน Claude Desktop ครั้งเดียว → ดาวน์โหลดชุดไฟล์แล้วทำตาม `prompt-dify.md` |
+| `prompt-start.md` | **prompt เริ่มต้น (สั้น)** วางใน Claude Desktop ครั้งเดียว → สร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop โหลด repo ลงไป แล้วทำตาม `prompt-dify.md` |
 | `prompt-dify.md` | prompt ติดตั้งชุดใหญ่ (12 TASK) |
 | `Docs/1-สินค้า.md` | สินค้า 423 รายการ (1 ชิ้นต่อสินค้า คั่นด้วย `[[สินค้า]]`) |
 | `Docs/2-เอกสารบริษัท.md` | ข้อมูลบริษัท สมัครงาน นโยบายความเป็นส่วนตัว นโยบายคุกกี้ (ไฟล์เดียว แต่ละหัวข้อ `## ` = 1 ชิ้นในคลัง) |

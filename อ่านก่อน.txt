@@ -5,16 +5,16 @@ LINE AI Chatbot – Jong Stit (Dify)
    - LINE Official Account Manager ที่ https://manager.line.biz (ล็อกอินด้วยบัญชี LINE ยืนยันในมือถือ)
    - LINE Developers ที่ https://developers.line.biz/console (บัญชี LINE เดียวกัน)
    - Dify ที่ https://cloud.dify.ai (ปุ่ม Google จนเห็นหน้าสตูดิโอ)
-   - (แนะนำ) คัดลอก .env.example เป็น .env แล้ววาง OpenRouter key หลัง OPENROUTER_API_KEY= ใน .env
+   - (แนะนำ) สร้างโฟลเดอร์ "Line AI Chatbot" บน Desktop แล้ววาง .env (คัดลอกจาก .env.example) ที่ใส่ OpenRouter key หลัง OPENROUTER_API_KEY= ไว้ข้างใน
      ไม่ได้ทำไว้ ระบบสร้าง .env ให้แล้วหยุดรอให้วาง
    คุณต้องอยู่หน้าจอแค่ช่วงแรก ~10–15 นาที (วาง key + วางค่าลับ 3 ค่าในจุดเดียว) หลังจากนั้นระบบทำเองจนจบ
-1) สร้างโฟลเดอร์ว่างบน Desktop เช่น "Line AI Chatbot"
-2) เปิดแอป Claude Desktop > แท็บ Code > เลือกโฟลเดอร์นั้น (เชื่อม Claude in Chrome ไว้)
+1) เปิดแอป Claude Desktop > แท็บ Code > เลือกโฟลเดอร์ Desktop (เชื่อม Claude in Chrome ไว้)
+2) ระบบจะสร้างโฟลเดอร์ "Line AI Chatbot" บน Desktop และโหลดชุดไฟล์ลงไปให้เอง
    Claude จะทำงานบนเว็บผ่าน Google Chrome ตัวจริงในเครื่อง (ส่วนขยาย Claude in Chrome) ไม่ใช่เบราว์เซอร์ในแอป
    ติดตั้งส่วนขยาย ล็อกอินบัญชี Claude เดียวกัน และเปิด Chrome ค้างไว้ตลอดการติดตั้ง
    เตรียมมือถือที่มี LINE
 3) เปิด prompt-start.md คัดลอกข้อความในกรอบ (prompt เริ่มต้นสั้น ๆ) วางในช่องแชท แล้วกดส่ง
-   ระบบจะดาวน์โหลดชุดไฟล์แล้วทำตาม prompt-dify.md (ชุดใหญ่) ต่อเองจนจบ
+   ระบบจะเตรียมโฟลเดอร์และโหลด repo ลง Desktop แล้วทำตาม prompt-dify.md (ชุดใหญ่) ต่อเองจนจบ
 4) ระบบบอกในแชทเสมอว่าอยู่ TASK ไหน (12 TASK) และมีปัญหาอะไร · บรรทัดขึ้นต้น ⏸ = รอคุณทำ
 5) จบแล้วได้ไฟล์ สรุปการติดตั้ง-Dify.md และรายการทดสอบในมือถือ (ทำเมื่อสะดวก)
 
