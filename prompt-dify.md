@@ -1,6 +1,6 @@
 # Prompt เดียว: ติดตั้ง LINE OA AI Chatbot ด้วย Dify + ปลั๊กอิน Line Bot (Product Cards) · Jong Stit
 
-> **วิธีใช้ (แนะนำ):** วาง prompt สั้นใน `prompt-start.md` แทน ระบบจะสร้างโฟลเดอร์ "Line AI Chatbot" บน Desktop โหลด repo แล้วทำตามไฟล์นี้เอง · หรือ: ล็อกอินไว้ใน Chrome ก่อน (Google, LINE OA Manager, LINE Developers, Dify) → เปิด Claude Desktop → แท็บ Code → เลือกโฟลเดอร์ "Line AI Chatbot" บน Desktop → ตรวจว่าเชื่อม Claude in Chrome แล้ว → วางข้อความทั้งหมดใต้เส้นนี้ → กดส่งครั้งเดียว
+> **วิธีใช้ (แนะนำ):** ใช้ prompt 2 ชุดใน `prompt-start.md` แทน: ชุดที่ 1 เตรียมโฟลเดอร์ "Line AI Chatbot" บน Desktop + โหลด repo + สร้าง `.env` ให้ใส่ key · ชุดที่ 2 สั่งทำตามไฟล์นี้อัตโนมัติ · หรือ: ล็อกอินไว้ใน Chrome ก่อน (Google, LINE OA Manager, LINE Developers, Dify) → เปิด Claude Desktop → แท็บ Code → เลือกโฟลเดอร์ "Line AI Chatbot" บน Desktop → ตรวจว่าเชื่อม Claude in Chrome แล้ว → วางข้อความทั้งหมดใต้เส้นนี้ → กดส่งครั้งเดียว
 > **OpenRouter API key:** วางเองในไฟล์ `.env` หลัง `OPENROUTER_API_KEY=` (ไม่มีไฟล์ ระบบสร้างให้แล้วหยุดรอ) · **ห้ามวาง key ในแชท**
 > ใช้เวลา ~35–50 นาที · **คุณต้องอยู่หน้าจอแค่ช่วงแรก ~10–15 นาที** (วาง key ถ้ายังไม่มี + วางค่าลับในจุดหยุดเดียว) หลังจากนั้นระบบทำเองจนจบ แล้วค่อยทดสอบในมือถือเมื่อสะดวก
 

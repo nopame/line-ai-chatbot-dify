@@ -50,9 +50,9 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 
 ## วิธีเรียกใช้ prompt
 1. เปิด Claude Desktop → แท็บ **Code** → เลือกโฟลเดอร์ **Desktop** เป็นโฟลเดอร์ทำงาน
-2. (แนะนำ) ถ้ามี OpenRouter key แล้ว: สร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop แล้ววางไฟล์ `.env` ที่ใส่ key ไว้ข้างใน (ไม่ได้ทำไว้ ระบบสร้างให้แล้วหยุดรอให้วาง)
-3. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ข้อความในกรอบ** (prompt เริ่มต้น 5 ข้อ) · ระบบจะสร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop โหลด repo ลงไป แล้วทำตาม [`prompt-dify.md`](prompt-dify.md) (prompt ชุดใหญ่) ต่อเอง
-4. วางในช่องแชทของ Claude Desktop แล้วกดส่ง **ครั้งเดียว**
+2. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ชุดที่ 1** วางในแชทแล้วกดส่ง → ระบบสร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop โหลด repo สร้าง `.env` แล้วเปิดไฟล์ให้
+3. วาง OpenRouter key ใน `.env` หลัง `OPENROUTER_API_KEY=` → บันทึกไฟล์ (**ห้ามวาง key ในแชท**)
+4. คัดลอก **ชุดที่ 2** วางในแชทเดิมแล้วกดส่ง → ระบบทำตาม [`prompt-dify.md`](prompt-dify.md) (prompt ชุดใหญ่) อัตโนมัติจนจบ
 5. ไม่มีคำถามตอนเริ่ม ระบบใช้บัญชีที่ล็อกอินอยู่ใน Chrome
 6. จากนั้นระบบทำต่อเองตามลำดับ:
 
@@ -90,7 +90,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 ## ไฟล์ในชุดนี้
 | ไฟล์ | คืออะไร |
 |---|---|
-| `prompt-start.md` | **prompt เริ่มต้น (สั้น)** วางใน Claude Desktop ครั้งเดียว → สร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop โหลด repo ลงไป แล้วทำตาม `prompt-dify.md` |
+| `prompt-start.md` | **prompt เริ่มต้น 2 ชุด** · ชุดที่ 1 เตรียมโฟลเดอร์ `Line AI Chatbot` บน Desktop + โหลด repo + สร้าง `.env` ให้ใส่ key · ชุดที่ 2 สั่งติดตั้งอัตโนมัติตาม `prompt-dify.md` |
 | `prompt-dify.md` | prompt ติดตั้งชุดใหญ่ (12 TASK) |
 | `Docs/1-สินค้า.md` | สินค้า 423 รายการ (1 ชิ้นต่อสินค้า คั่นด้วย `[[สินค้า]]`) |
 | `Docs/2-เอกสารบริษัท.md` | ข้อมูลบริษัท สมัครงาน นโยบายความเป็นส่วนตัว นโยบายคุกกี้ (ไฟล์เดียว แต่ละหัวข้อ `## ` = 1 ชิ้นในคลัง) |
