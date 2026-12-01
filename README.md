@@ -49,8 +49,8 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
    - Claude in Chrome: เมื่อขอทำงานบนเว็บครั้งแรก เลือก "อนุญาตเสมอ" สำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `entry.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `openrouter.ai`
 
 ## วิธีเรียกใช้ prompt
-1. เปิด Claude Desktop → แท็บ **Code** → เลือกโฟลเดอร์ **Desktop** เป็นโฟลเดอร์ทำงาน
-2. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ชุดที่ 1** วางในแชทแล้วกดส่ง → ระบบสร้างโฟลเดอร์ `Line AI Chatbot` บน Desktop โหลด repo สร้าง `.env` แล้วเปิดไฟล์ให้
+1. สร้างโฟลเดอร์ว่าง 1 โฟลเดอร์ ไว้ที่ไหนก็ได้ (เช่น `Line AI Chatbot`) → Claude Desktop → แท็บ **Code** → เลือก/เพิ่มโฟลเดอร์นั้นเป็นพื้นที่ทำงาน
+2. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ชุดที่ 1** วางในแชทแล้วกดส่ง → ระบบโหลด repo ลงโฟลเดอร์นั้น สร้าง `.env` แล้วเปิดไฟล์ให้
 3. วาง OpenRouter key ใน `.env` หลัง `OPENROUTER_API_KEY=` → บันทึกไฟล์ (**ห้ามวาง key ในแชท**)
 4. คัดลอก **ชุดที่ 2** วางในแชทเดิมแล้วกดส่ง → ระบบทำตาม [`prompt-dify.md`](prompt-dify.md) (prompt ชุดใหญ่) อัตโนมัติจนจบ
 5. ไม่มีคำถามตอนเริ่ม ระบบใช้บัญชีที่ล็อกอินอยู่ใน Chrome
@@ -90,7 +90,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 ## ไฟล์ในชุดนี้
 | ไฟล์ | คืออะไร |
 |---|---|
-| `prompt-start.md` | **prompt เริ่มต้น 2 ชุด** · ชุดที่ 1 เตรียมโฟลเดอร์ `Line AI Chatbot` บน Desktop + โหลด repo + สร้าง `.env` ให้ใส่ key · ชุดที่ 2 สั่งติดตั้งอัตโนมัติตาม `prompt-dify.md` |
+| `prompt-start.md` | **prompt เริ่มต้น 2 ชุด** · ชุดที่ 1 โหลด repo ลงโฟลเดอร์ทำงานที่เลือกไว้ + สร้าง `.env` ให้ใส่ key · ชุดที่ 2 สั่งติดตั้งอัตโนมัติตาม `prompt-dify.md` |
 | `prompt-dify.md` | prompt ติดตั้งชุดใหญ่ (12 TASK) |
 | `Docs/1-สินค้า.md` | สินค้า 423 รายการ (1 ชิ้นต่อสินค้า คั่นด้วย `[[สินค้า]]`) |
 | `Docs/2-เอกสารบริษัท.md` | ข้อมูลบริษัท สมัครงาน นโยบายความเป็นส่วนตัว นโยบายคุกกี้ (ไฟล์เดียว แต่ละหัวข้อ `## ` = 1 ชิ้นในคลัง) |
