@@ -15,8 +15,8 @@
 1. ถ้ายังไม่มี prompt-dify.md: curl -L -o repo.zip https://github.com/nopame/line-ai-chatbot-dify/archive/refs/heads/main.zip → แตกไฟล์ (tar -xf หรือ unzip) → ย้ายเนื้อหาขึ้นมาไว้ในโฟลเดอร์นี้โดยไม่ทับไฟล์ที่มีอยู่ (เช่น .env) → ลบ zip และโฟลเดอร์ที่แตก · ตรวจว่ามี prompt-dify.md, Docs/, tools/
 2. รัน python3 tools/setup_check.py env (บน Windows อาจเป็น python หรือ py) → ได้ไฟล์ .env (ไม่มีจะสร้างจาก .env.example · มีแล้วไม่ทับ) · ห้ามเปิดดู .env ทั้งไฟล์
 3. เปิดไฟล์ .env ให้ฉันในโปรแกรมแก้ข้อความ (Mac: open -e .env · Windows: notepad .env)
-4. ในเบราว์เซอร์ในแอป Claude Desktop (ไม่ใช้ Chrome) เปิดแท็บค้างไว้: https://cloud.dify.ai · https://manager.line.biz · https://developers.line.biz/console
-5. หยุด แล้วบอกฉันสั้น ๆ 2 อย่าง: (1) วาง OpenRouter key หลัง OPENROUTER_API_KEY= ใน .env (สร้าง key ที่ https://openrouter.ai/settings/keys ตั้ง Credit limit หรือใช้ key ที่ผู้ดูแลให้) แก้ชื่อ OA/บอท/เพศ/รุ่นได้ถ้าต้องการ → บันทึกไฟล์ (2) ล็อกอินทั้ง 3 แท็บในเบราว์เซอร์ในแอป (Dify ใช้ปุ่ม Google · LINE ยืนยันในมือถือ) ห้ามปิดแท็บ → แล้วส่ง prompt ชุดที่ 2
+4. ในเบราว์เซอร์ในแอป Claude Desktop (ไม่ใช้ Chrome) เปิดแท็บค้างไว้: https://cloud.dify.ai · https://manager.line.biz · https://developers.line.biz/console · Dify ยังไม่ล็อกอิน → กด "Continue with Google" แล้วเลือกบัญชี GOOGLE_EMAIL ใน .env (ว่าง = บัญชีที่ล็อกอินอยู่) กดดำเนินการต่อเองทันที · หยุดให้ฉันเฉพาะเมื่อ Google ขอรหัสผ่าน/2FA (ห้ามพิมพ์รหัสผ่านแทนฉัน)
+5. หยุด แล้วบอกฉันสั้น ๆ 2 อย่าง: (1) วาง OpenRouter key หลัง OPENROUTER_API_KEY= ใน .env (สร้าง key ที่ https://openrouter.ai/settings/keys ตั้ง Credit limit หรือใช้ key ที่ผู้ดูแลให้) แก้ชื่อ OA/บอท/เพศ/รุ่นได้ถ้าต้องการ → บันทึกไฟล์ (2) ล็อกอิน LINE ทั้ง 2 แท็บในเบราว์เซอร์ในแอป (ยืนยันในมือถือ) ห้ามปิดแท็บ · Dify ระบบล็อกอินด้วย Gmail ให้เอง (ใส่ GOOGLE_EMAIL ใน .env ได้ถ้ามีหลายบัญชี) → แล้วส่ง prompt ชุดที่ 2
 ```
 
 ## ชุดที่ 2 · ติดตั้งอัตโนมัติจนจบ (~35–50 นาที)
