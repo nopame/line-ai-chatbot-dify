@@ -6,54 +6,35 @@
 ระหว่างทำ ระบบบอกในแชทเสมอว่าอยู่ TASK ไหน (12 TASK) และมีปัญหาอะไร
 
 ## สิ่งที่ต้องมีก่อนเริ่ม
-**ล็อกอินไว้ใน Chrome ก่อนวาง prompt (สำคัญ)**
-1. **บัญชี Google (Gmail)** ที่จะใช้สมัคร Dify (และล็อกอิน OpenRouter ถ้าใช้ Google): เปิด https://accounts.google.com แล้วล็อกอินให้เรียบร้อย
-2. **LINE Official Account Manager**: เปิด https://manager.line.biz แล้วล็อกอินด้วยบัญชี LINE (ยืนยันในมือถือ) จนเห็นหน้ารายการบัญชี OA · ยังไม่มี LINE Business ID ให้กดสมัครด้วยบัญชี LINE ในหน้านี้ก่อน
-3. **LINE Developers Console**: เปิด https://developers.line.biz/console แล้วล็อกอินด้วยบัญชี LINE เดียวกัน
-4. **Dify**: เปิด https://cloud.dify.ai แล้วล็อกอิน (ปุ่ม Google) จนเห็นหน้าสตูดิโอ · ระบบใช้บัญชีที่ล็อกอินอยู่ (Chrome มีหลายบัญชี Google เสี่ยงเลือกผิด จึงต้องล็อกอินไว้ก่อน)
-5. **ไฟล์ `.env`** (แนะนำ): คัดลอก `.env.example` เป็น `.env` แล้ววาง `OPENROUTER_API_KEY` ใน `.env` (ช่องอื่นมีค่าเริ่มต้นแล้ว) · ไม่ได้ทำไว้ ระบบสร้าง `.env` ให้แล้วหยุดรอให้วาง · **ห้ามวาง key ใน `.env.example` หรือในแชท**
-
-ล็อกอินไว้ก่อน ระบบจะทำต่อได้ยาวโดยไม่ต้องหยุดรอ (ถ้า session หมดอายุระหว่างทาง ระบบจะหยุดให้ล็อกอินใหม่)
-
-**ต้องมี**
-- แอป **Claude Desktop** (แพ็กเกจ Claude แบบเสียเงิน) ที่ใช้แท็บ **Code** ได้
-- **Google Chrome** ที่ติดตั้งส่วนขยาย **Claude in Chrome** และเชื่อมกับ Claude Desktop แล้ว
+- แอป **Claude Desktop** (แพ็กเกจ Claude แบบเสียเงิน) ที่ใช้แท็บ **Code** และ**เบราว์เซอร์ในแอป**ได้
 - **Gmail** 1 บัญชี (ใช้ล็อกอิน Dify ด้วยปุ่ม Google)
-- **มือถือที่มี LINE** (ใช้ล็อกอิน LINE OA Manager และทดสอบบอท)
+- **บัญชี LINE + มือถือที่มี LINE** (ล็อกอิน LINE OA Manager / LINE Developers และทดสอบบอท) · ยังไม่มี LINE Business ID สมัครได้ที่ https://manager.line.biz ด้วยบัญชี LINE
 - **OpenRouter API key** พร้อมเครดิต (https://openrouter.ai): key เดียวใช้ทั้งตอบลูกค้า (`openai/gpt-6-luna`) และค้นสินค้า (`openai/text-embedding-3-small`) · เปลี่ยนรุ่นได้ที่ `AI_MODEL` / `EMBEDDING_MODEL` ใน `.env` · สร้าง key เองพร้อมวงเงิน (วิธีอยู่ใน `.env.example`) หรือใช้ key ที่ผู้ดูแลให้ (แนะนำแยก key คนละอัน ตั้งวงเงิน 2–5 USD · ติดตั้ง 1 รอบใช้ไม่ถึง 0.1 USD)
+- **ไม่ต้องใช้ Chrome** · การล็อกอินเว็บทำในเบราว์เซอร์ในแอปตอน prompt ชุดที่ 1 (ห้ามวาง key ใน `.env.example` หรือในแชท)
 
-## ทำงานอย่างไร (Claude Desktop + Chrome)
-prompt นี้รันใน **Claude Desktop แท็บ Code** และให้ Claude คุม **Google Chrome ตัวจริงในเครื่อง** ผ่านส่วนขยาย **Claude in Chrome** (ไม่ได้ใช้เบราว์เซอร์ในแอป)
-
+## ทำงานอย่างไร (Claude Desktop แท็บ Code + เบราว์เซอร์ในแอป)
 | ส่วน | ทำอะไร |
 |---|---|
-| Claude Desktop แท็บ Code | รับ prompt · อ่าน/เขียนไฟล์ในโฟลเดอร์ (`Docs/`, `.env` ผ่าน `tools/setup_check.py` ไม่แสดงค่าลับ, `dify-state.json`) · ดาวน์โหลด repo นี้ด้วย `curl` · ตรวจ key และตั้ง webhook ผ่าน API |
-| Chrome + Claude in Chrome | Claude เปิดแท็บใน Chrome แล้วกดและกรอกเองใน LINE OA Manager, LINE Developers, Dify |
+| แท็บ Code | รับ prompt · อ่าน/เขียนไฟล์ในโฟลเดอร์ทำงาน (`Docs/`, `.env` ผ่าน `tools/setup_check.py` ไม่แสดงค่าลับ, `dify-state.json`) · ดาวน์โหลด repo ด้วย `curl` · ตรวจ key และตั้ง webhook ผ่าน API |
+| เบราว์เซอร์ในแอป | Claude เปิดแท็บแล้วกดและกรอกเองใน Dify, LINE OA Manager, LINE Developers · คุณล็อกอินในเบราว์เซอร์นี้ครั้งเดียวตอนเริ่ม (ห้ามปิดแท็บ) |
 
-**ทำไมใช้ Chrome ตัวจริง:** ใช้การล็อกอิน Google / LINE / Dify ที่มีอยู่ใน Chrome ต่อได้ (ล็อกอินน้อยครั้ง) และตอนต้องล็อกอินหรือยืนยัน คุณทำในหน้าต่าง Chrome เดียวกับที่ Claude ทำงาน เห็นชัดว่ากำลังทำอะไร
-
-**เตรียมก่อนเริ่ม**
-1. ติดตั้งส่วนขยาย Claude in Chrome แล้วล็อกอินด้วยบัญชี Claude เดียวกับใน Claude Desktop
-2. เปิด Chrome ค้างไว้ตลอดการติดตั้ง Claude จะเปิดแท็บใหม่ทำงานเอง
-
-**ถ้าเชื่อม Chrome ไม่ได้:** prompt มีทางสำรองคือพาคุณกดเองทีละขั้นพร้อมภาพหน้าจอจนจบ
-
-**ใช้ Claude in Chrome อย่างเดียว (ไม่ใช้ Claude Desktop) ได้ไหม:** ได้แต่ไม่แนะนำ เพราะ Claude in Chrome อ่านไฟล์ในเครื่องไม่ได้ จึงดาวน์โหลดชุดไฟล์ จำสถานะเพื่อทำต่อ และเก็บ key ลงไฟล์เองไม่ได้ คุณต้องลากไฟล์และวาง key เองหลายครั้ง
+**ถ้าเบราว์เซอร์ในแอปใช้ไม่ได้:** ระบบจะหยุดถามก่อนเปลี่ยนไปใช้ Claude in Chrome (ส่วนขยายใน Chrome ที่ใช้ล็อกอินเดิมของ Chrome ได้)
+**อัปโหลดไฟล์ไม่ได้:** ระบบบอกชื่อไฟล์และปุ่มที่ต้องกด ให้คุณเลือกไฟล์เอง แล้วทำต่อ
 
 ## ลดการถามขออนุญาต (แนะนำตั้งก่อนเริ่ม)
 มีการขออนุญาต 2 แบบ:
 
 1. **Claude ถามยืนยันในแชท** เช่น "สร้าง LINE OA เลยไหม" · prompt เขียน **ความยินยอมล่วงหน้า** ไว้แล้ว ระบบจะทำต่อเองโดยไม่ถาม ยกเว้นเรื่องที่ต้องให้คุณทำเองเสมอ: ใส่รหัสผ่าน/OTP, จ่ายเงินหรืออัปเกรดแผน, ลบของ, แตะ LINE OA ตัวอื่น
-2. **หน้าต่างขออนุญาตของแอป** (Claude Desktop ขอแก้ไฟล์/รันคำสั่ง, Claude in Chrome ขอทำงานบนเว็บ) · prompt กดแทนคุณไม่ได้ ต้องตั้งเอง:
+2. **หน้าต่างขออนุญาตของแอป** (Claude Desktop ขอแก้ไฟล์/รันคำสั่ง/ใช้เบราว์เซอร์) · prompt กดแทนคุณไม่ได้ ต้องตั้งเอง:
    - Claude Desktop แท็บ Code: เมื่อขึ้นหน้าต่างขออนุญาตครั้งแรก เลือกตัวเลือกอนุญาตตลอดสำหรับโฟลเดอร์/session นี้ หรือเลือกโหมดสิทธิ์ที่ไม่ต้องถามทุกครั้งในการตั้งค่าของแท็บ Code (ใช้เฉพาะกับโฟลเดอร์งานนี้)
-   - Claude in Chrome: เมื่อขอทำงานบนเว็บครั้งแรก เลือก "อนุญาตเสมอ" สำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `entry.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `openrouter.ai`
+   - เบราว์เซอร์ในแอป: ถ้าขออนุญาตเปิดเว็บ เลือกอนุญาตสำหรับเว็บที่ใช้ในงานนี้: `github.com`, `accounts.google.com`, `cloud.dify.ai`, `marketplace.dify.ai`, `docs.dify.ai`, `manager.line.biz`, `entry.line.biz`, `developers.line.biz`, `account.line.biz`, `access.line.me`, `openrouter.ai`
 
 ## วิธีเรียกใช้ prompt
 1. สร้างโฟลเดอร์ว่าง 1 โฟลเดอร์ ไว้ที่ไหนก็ได้ (เช่น `Line AI Chatbot`) → Claude Desktop → แท็บ **Code** → เลือก/เพิ่มโฟลเดอร์นั้นเป็นพื้นที่ทำงาน
-2. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ชุดที่ 1** วางในแชทแล้วกดส่ง → ระบบโหลด repo ลงโฟลเดอร์นั้น สร้าง `.env` แล้วเปิดไฟล์ให้
-3. วาง OpenRouter key ใน `.env` หลัง `OPENROUTER_API_KEY=` → บันทึกไฟล์ (**ห้ามวาง key ในแชท**)
+2. เปิดไฟล์ [`prompt-start.md`](prompt-start.md) → คัดลอก **ชุดที่ 1** วางในแชทแล้วกดส่ง → ระบบโหลด repo ลงโฟลเดอร์นั้น สร้าง `.env` เปิดไฟล์ให้ และเปิด Dify / LINE OA Manager / LINE Developers ในเบราว์เซอร์ในแอป
+3. วาง OpenRouter key ใน `.env` หลัง `OPENROUTER_API_KEY=` → บันทึกไฟล์ (**ห้ามวาง key ในแชท**) · ล็อกอินทั้ง 3 แท็บในเบราว์เซอร์ในแอป (ห้ามปิดแท็บ)
 4. คัดลอก **ชุดที่ 2** วางในแชทเดิมแล้วกดส่ง → ระบบทำตาม [`prompt-dify.md`](prompt-dify.md) (prompt ชุดใหญ่) อัตโนมัติจนจบ
-5. ไม่มีคำถามตอนเริ่ม ระบบใช้บัญชีที่ล็อกอินอยู่ใน Chrome
+5. ไม่มีคำถามตอนเริ่ม ระบบใช้บัญชีที่คุณล็อกอินในเบราว์เซอร์ในแอป
 6. จากนั้นระบบทำต่อเองตามลำดับ:
 
    | TASK | ระบบทำ | คุณทำ |
