@@ -44,6 +44,8 @@
 
 | 30 | ทั้งระบบ | ผู้ใช้ต้องการใช้ key จาก OpenRouter แทน OpenAI | – | เปลี่ยนเป็นปลั๊กอิน **OpenRouter** (langgenius/openrouter รองรับ LLM + text embedding) · `.env`: `OPENROUTER_API_KEY` · รุ่น `openai/gpt-4.1-mini` + `openai/text-embedding-3-small` (ตั้งใน `Docs/ค่าตั้งและชุดทดสอบ.md`, `tools/make_dsl.py` อ่านจากไฟล์นี้) · ตรวจ key ด้วย `GET https://openrouter.ai/api/v1/key` · **ยังไม่ได้ทดสอบติดตั้งจริงด้วย OpenRouter** · ระบบที่ติดตั้งแล้ว (OpenAI) ต้องสร้างคลังความรู้ใหม่ถ้าเปลี่ยน embedding |
 
+| 31 | `.env` | เปลี่ยนรุ่น AI ต้องไปแก้ไฟล์ใน Docs ซึ่งคนติดตั้งไม่ค่อยเปิด · gpt-4.1-mini ช้า (OpenRouter p50 ~1.0 วิ) และแพงกว่ารุ่นใหม่ | – | เพิ่ม `AI_MODEL` / `EMBEDDING_MODEL` ใน `.env` (มาก่อนค่าใน Docs) · ค่าเริ่มต้น `AI_MODEL=openai/gpt-6-luna` ($0.10/$0.50 ต่อล้าน token เทียบ gpt-4.1-mini $0.40/$1.60 · p50 ~0.3 วิ ตามสถิติ OpenRouter 1 ธ.ค. 2026 · ดูรูปได้) · prompt ขั้น 0 ตรวจชื่อรุ่นกับ `/api/v1/models` · **gpt-6-luna ยังไม่ได้รันชุดทดสอบกับระบบนี้** ถ้าบล็อกการ์ดผิดรูปแบบ ใช้ `openai/gpt-4.1-mini` |
+
 ### เปลี่ยนแปลงในเอกสาร
 - `prompt-dify.md` เขียนใหม่: อัตโนมัติทั้งหมดเมื่อ `.env` ครบและล็อกอินครบ (Google, LINE OA Manager, LINE Developers, Dify) · ไม่ถามคำถามตอนเริ่ม · หยุด 2 ครั้ง (วางค่าลับ 1 จุด, ทดสอบมือถือ) · ขั้นใหม่: ปลั๊กอิน → นำเข้าแอป → จุดหยุดค่าลับ → คลังความรู้ → นำเข้า DSL ทับ → ทดสอบ → Webhook
 - `tools/make_dsl.py` สร้าง DSL ของแอป (รองรับ `- -` = ยังไม่มีคลัง)

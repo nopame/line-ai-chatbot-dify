@@ -58,11 +58,11 @@
 ```
 ลูกค้า → LINE → ปลั๊กอิน Line Bot (Product Cards) nopame/linebot_cards → Chatflow "Jong Stit LINE Bot"
   Start (displayName, image) → Clean Query (ตัด "ดูเพิ่ม:") → Knowledge Retrieval (คลัง "Jong Stit สินค้า" + "Jong Stit เอกสาร", Top K 15)
-  → Filter Shown (ดูเพิ่ม: ตัดสินค้าที่แสดงแล้ว) → LLM (OpenRouter openai/gpt-4.1-mini · ตั้งค่าบอท + system-prompt + <context> · ความจำ 10 · temperature 0.3 · เขียนแค่รหัสสินค้า)
+  → Filter Shown (ดูเพิ่ม: ตัดสินค้าที่แสดงแล้ว) → LLM (OpenRouter `AI_MODEL` ค่าเริ่มต้น openai/gpt-6-luna · ตั้งค่าบอท + system-prompt + <context> · ความจำ 10 · temperature 0.3 · เขียนแค่รหัสสินค้า)
   → Build Cards (เติมชื่อ/รูป/ลิงก์จากข้อมูลจริง ตัดรหัสปลอม) → Collect Codes + Save Shown (ตัวแปร shown_codes) → Answer
   ปลั๊กอินแปลงบล็อก ```cards → การ์ด 5 ใบ ขนาด nano (รูป + ชื่อ 1 บรรทัด + รหัส, แตะเปิดหน้าสินค้า) + การ์ด "ดูเพิ่ม"
 ```
-- AI: **OpenRouter ผ่านปลั๊กอิน OpenRouter ใน Dify (langgenius/openrouter) ใช้ key เดียว** ทั้ง LLM (`openai/gpt-4.1-mini`) และ embedding (`openai/text-embedding-3-small`) · ชื่อรุ่นตั้งที่ `Docs/ค่าตั้งและชุดทดสอบ.md` · ไม่ใช้เครดิตของ Dify
+- AI: **OpenRouter ผ่านปลั๊กอิน OpenRouter ใน Dify (langgenius/openrouter) ใช้ key เดียว** ทั้ง LLM (`AI_MODEL` ค่าเริ่มต้น `openai/gpt-6-luna`) และ embedding (`EMBEDDING_MODEL` ค่าเริ่มต้น `openai/text-embedding-3-small`) · ชื่อรุ่นอ่านจาก `.env` ก่อน ถ้าว่างใช้ `Docs/ค่าตั้งและชุดทดสอบ.md` · ไม่ใช้เครดิตของ Dify
 - ข้อมูลแชทดูได้ในหน้า **บันทึก (Logs)** ของแอป (เก็บ 30 วันบนแผนฟรี) · คำตอบดิบรวมบล็อกการ์ดดูได้ที่นี่
 
 ## 5. ขั้นตอน
@@ -77,7 +77,7 @@
 ตรวจ: `Docs/` ครบ 9 ไฟล์, `tools/make_dsl.py`, `form-defaults.md`
 
 **ขั้น 0 · ตรวจความพร้อม (อ่านอย่างเดียว ไม่เปลี่ยนอะไร)**
-1. `OPENROUTER_API_KEY` ใน `.env`: มี + มี `curl` → `GET https://openrouter.ai/api/v1/key` (header `Authorization: Bearer <key>`) ต้องได้ 200 (บอกวงเงิน/ยอดใช้ของ key) และ `GET https://openrouter.ai/api/v1/credits` ดูเครดิตคงเหลือ · ไม่มี key → ไปสร้างตาม `.env.example` (https://openrouter.ai/settings/keys → Create API Key: Name "line-ai-chatbot-dify", Credit limit ตามที่ `.env.example` แนะนำ) → **อ่าน key จากหน้าต่างแล้วเขียนลง `.env` ทันทีก่อนทำอย่างอื่นในแท็บนั้น** (แสดงครั้งเดียว) · เครดิตไม่พอ → หยุดให้ฉันเติมเอง (https://openrouter.ai/settings/credits)
+1. `OPENROUTER_API_KEY` ใน `.env`: มี + มี `curl` → `GET https://openrouter.ai/api/v1/key` (header `Authorization: Bearer <key>`) ต้องได้ 200 (บอกวงเงิน/ยอดใช้ของ key) และ `GET https://openrouter.ai/api/v1/credits` ดูเครดิตคงเหลือ · `GET https://openrouter.ai/api/v1/models` ต้องมี `AI_MODEL` (เทียบ `id`) · ไม่มี → หยุดบอกชื่อที่ผิด · `EMBEDDING_MODEL` ตรวจตอนเลือกในขั้น 5 · ไม่มี key → ไปสร้างตาม `.env.example` (https://openrouter.ai/settings/keys → Create API Key: Name "line-ai-chatbot-dify", Credit limit ตามที่ `.env.example` แนะนำ) → **อ่าน key จากหน้าต่างแล้วเขียนลง `.env` ทันทีก่อนทำอย่างอื่นในแท็บนั้น** (แสดงครั้งเดียว) · เครดิตไม่พอ → หยุดให้ฉันเติมเอง (https://openrouter.ai/settings/credits)
 2. `python3 -c "import yaml"` ได้ไหม · ไม่ได้ → `pip install pyyaml` (หรือ `pip3 install --user pyyaml`)
 3. เปิดแท็บตรวจล็อกอิน: manager.line.biz (เห็นรายการ OA), developers.line.biz/console (เห็น Provider), cloud.dify.ai (เห็นสตูดิโอ · อ่านอีเมลบัญชีที่มุมล่างซ้าย · แผนต้องเป็น **SANDBOX**) · หน้าไหนขอล็อกอิน → หยุดให้ฉันล็อกอิน (รวมทุกหน้าในครั้งเดียว)
 ผ่านเมื่อ: key ใช้ได้, ล็อกอินครบ 3 เว็บ
@@ -120,8 +120,8 @@
 ผ่านเมื่อ: key OpenRouter ใช้ได้ (จุดเขียว) และ endpoint บันทึกแล้ว · key ใช้ไม่ได้ → บอกสาเหตุตามหัวข้อ 7 แล้วหยุดให้แก้
 
 **ขั้น 5 · โมเดลเริ่มต้น + คลังความรู้ 2 ชุด** (B3–B6)
-1. ผู้ให้บริการโมเดล → **การตั้งค่าโมเดลระบบ** → reasoning = `openai/gpt-4.1-mini` · embedding = `openai/text-embedding-3-small` (ผู้ให้บริการ OpenRouter · ค่าจาก `Docs/ค่าตั้งและชุดทดสอบ.md`) · rerank/STT/TTS เว้น → บันทึก
-2. **"Jong Stit สินค้า":** `https://cloud.dify.ai/datasets/create` → อัปโหลด `Docs/1-สินค้า.md` (Sandbox ได้ครั้งละ 1 ไฟล์) → ถัดไป → ทั่วไป · ตัวคั่น `[[สินค้า]]` · ความยาวสูงสุด `2000` · overlap `1` (ใส่ 0 ไม่ได้) · **ห้ามติ๊ก "ลบ URL และอีเมล"** · คุณภาพสูง · embedding `openai/text-embedding-3-small` (OpenRouter) · ไฮบริด ถ่วงน้ำหนัก 0.7/0.3 · Top K `8` → ดูตัวอย่าง Chunk ต้องได้ ~424 ชิ้น ขึ้นต้น "รหัสสินค้า:" → **บันทึกและประมวลผล**
+1. ผู้ให้บริการโมเดล → **การตั้งค่าโมเดลระบบ** → reasoning = `AI_MODEL` · embedding = `EMBEDDING_MODEL` (ผู้ให้บริการ OpenRouter · ค่าจาก `.env` ถ้าว่างใช้ `Docs/ค่าตั้งและชุดทดสอบ.md`) · rerank/STT/TTS เว้น → บันทึก
+2. **"Jong Stit สินค้า":** `https://cloud.dify.ai/datasets/create` → อัปโหลด `Docs/1-สินค้า.md` (Sandbox ได้ครั้งละ 1 ไฟล์) → ถัดไป → ทั่วไป · ตัวคั่น `[[สินค้า]]` · ความยาวสูงสุด `2000` · overlap `1` (ใส่ 0 ไม่ได้) · **ห้ามติ๊ก "ลบ URL และอีเมล"** · คุณภาพสูง · embedding `EMBEDDING_MODEL` (OpenRouter) · ไฮบริด ถ่วงน้ำหนัก 0.7/0.3 · Top K `8` → ดูตัวอย่าง Chunk ต้องได้ ~424 ชิ้น ขึ้นต้น "รหัสสินค้า:" → **บันทึกและประมวลผล**
 3. **"Jong Stit เอกสาร":** สร้างด้วย `2-ข้อมูลบริษัท.md` · ทั่วไป **แบบกำหนดเอง** ตัวคั่น `\n## ` (**ห้ามใช้อัตโนมัติ** ซึ่งตัดทุกบรรทัด) · ความยาว `1024` · overlap `50` · index/การค้นคืนเหมือนข้อ 2 · Top K `4` → ตรวจตัวอย่างได้ ~7 ชิ้น → บันทึก · แล้ว `/datasets/<id>/documents/create` เพิ่มทีละไฟล์: `3-สมัครงาน.md` → `4-นโยบายความเป็นส่วนตัว (สรุป).md` → `5-นโยบายคุกกี้ (สรุป).md` (ใช้ค่าตั้งเดิมของคลัง · ตรวจตัวอย่างว่าตัดตามหัวข้อ ไม่ใช่ทุกบรรทัด · ถ้าผิด: เอกสาร → ⋯ → การตั้งค่าก้อน → แก้ตัวคั่น → บันทึกและประมวลผล)
 4. เปลี่ยนชื่อ+คำอธิบายทั้ง 2 คลังที่ `/datasets/<id>/settings` (Dify ตั้งชื่อตามไฟล์) ตาม B4/B5 → ปุ่มบันทึก ("ประหยัด") · จด ID คลังจาก URL ลง `dify-state.json`
 5. รอทุกไฟล์สถานะ "มีอยู่" (Available) · Retrieval Testing (`/datasets/<id>/hitTesting`) ตามตาราง B6: สินค้า "ผ้าทำเสื้อโปโล", "ผ้าห่มเด็ก", "fleece", "ผ้ารีไซเคิล", "P235" · เอกสาร "เวลาทำการ เบอร์ติดต่อฝ่ายขาย", "สมัครงานฝ่ายผลิต"
@@ -170,7 +170,8 @@
 | คำสั่งเปิดหน้าเว็บค้าง | `location.href` ผ่าน JavaScript | ให้ฉันกดลิงก์เอง |
 | Dify เลือกบัญชี Google ผิด | ใช้บัญชีที่ล็อกอินอยู่แล้ว ตรวจอีเมลมุมล่างซ้าย | ให้ฉันล็อกอินใหม่ |
 | OpenRouter key ใช้ไม่ได้ / เครดิตหมด / ติดวงเงิน key | บอกสาเหตุ ให้ฉันแก้ `.env` หรือเติมเครดิต แล้ววางใหม่ | ใช้เครดิตทดลองของ Dify ชั่วคราว (บอกว่ามีจำกัด) |
-| Dify ไม่เห็นรุ่นที่ตั้งไว้ในรายการ OpenRouter | พิมพ์ค้นชื่อรุ่นในช่องเลือกโมเดล (เช่น `gpt-4.1-mini`) · ใช้รุ่นใกล้เคียงแล้วแก้ `ai_model`/`embedding_model` ใน `Docs/ค่าตั้งและชุดทดสอบ.md` แล้วสร้าง DSL ใหม่ | เพิ่มรุ่นเองในการ์ด OpenRouter (เพิ่มโมเดล) |
+| Dify ไม่เห็นรุ่นที่ตั้งไว้ในรายการ OpenRouter | พิมพ์ค้นชื่อรุ่นในช่องเลือกโมเดล (เช่น `gpt-6-luna`) · ไม่มี → เพิ่มรุ่นเองในการ์ด OpenRouter (เพิ่มโมเดล · ชื่อตาม `AI_MODEL`) · ยังไม่ได้ → ใช้ `openai/gpt-4.1-mini` แก้ `AI_MODEL` ใน `.env` แล้วสร้าง DSL ใหม่ |
+| บอทตอบช้า (รุ่นแบบคิดก่อนตอบ) | ในโหนด LLM ถ้ามีช่อง reasoning effort ให้ตั้งต่ำสุด/ปิด · หรือเปลี่ยน `AI_MODEL` เป็นรุ่นสำรองใน `.env.example` | เพิ่มรุ่นเองในการ์ด OpenRouter (เพิ่มโมเดล) |
 | อัปโหลดหลายไฟล์ไม่ได้ | Sandbox ได้ครั้งละ 1 ไฟล์ → เพิ่มทีละไฟล์ | – |
 | คลังเอกสารได้ชิ้นสั้นมาก (หัวข้อแยกจากเนื้อหา) | ตัวคั่น `\n## ` แทนโหมดอัตโนมัติ | เอกสาร → ⋯ → การตั้งค่าก้อน แก้ทีละไฟล์ |
 | ค้นภาษาไทยไม่แม่น | ตรวจตัวคั่น, hybrid, Top K | เพิ่ม Top K ของ Knowledge Retrieval |

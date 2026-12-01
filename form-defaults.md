@@ -85,8 +85,8 @@
 
 | ช่อง | ค่าที่ใช้ |
 |---|---|
-| แบบจำลองการให้เหตุผลของระบบ (System Reasoning Model) | `openai/gpt-4.1-mini` (`ai_model` · ผู้ให้บริการ OpenRouter) |
-| โมเดลการฝัง (Embedding Model) | `openai/text-embedding-3-small` (`embedding_model` · OpenRouter) |
+| แบบจำลองการให้เหตุผลของระบบ (System Reasoning Model) | `AI_MODEL` ใน `.env` (ค่าเริ่มต้น `openai/gpt-6-luna` · ผู้ให้บริการ OpenRouter) |
+| โมเดลการฝัง (Embedding Model) | `EMBEDDING_MODEL` ใน `.env` (ค่าเริ่มต้น `openai/text-embedding-3-small` · OpenRouter) |
 | จัดอันดับโมเดลใหม่ (Rerank) | เว้น |
 | Speech-to-Text / Text-to-Speech | เว้น |
 
@@ -147,7 +147,7 @@
 ### B7. Chatflow (นำเข้า DSL)
 สร้างไฟล์: `python3 tools/make_dsl.py <ID คลังสินค้า> <ID คลังเอกสาร>` (ID ดูจาก URL `/datasets/<id>/…`) → ได้ `jong-stit-line-bot.yml` · ยังไม่มีคลัง: `python3 tools/make_dsl.py - -` (นำเข้าแอปก่อนเพื่อให้เลือกใน endpoint ได้ แล้วนำเข้าทับเมื่อมีคลัง)
 สตูดิโอ (`/apps`) → **นำเข้าแอป** → จากไฟล์ → อัปโหลด → **สร้าง** · แก้ภายหลัง: ⋯ ข้างชื่อแอป → **นำเข้า DSL** (ทับของเดิม) → ในหน้าดูตัวอย่างกด ↻ เริ่มบทสนทนาใหม่
-ค่าที่ไฟล์ตั้งให้: Start (`displayName` ข้อความ, `image` ไฟล์รูป ไม่บังคับ) → Clean Query → Knowledge Retrieval (2 คลัง, Top K 15, ถ่วงน้ำหนัก 0.7/0.3) → Filter Shown → LLM (OpenRouter `openai/gpt-4.1-mini`, temperature 0.3, Context = result, memory 10, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Answer
+ค่าที่ไฟล์ตั้งให้: Start (`displayName` ข้อความ, `image` ไฟล์รูป ไม่บังคับ) → Clean Query → Knowledge Retrieval (2 คลัง, Top K 15, ถ่วงน้ำหนัก 0.7/0.3) → Filter Shown → LLM (OpenRouter `AI_MODEL` ค่าเริ่มต้น `openai/gpt-6-luna`, temperature 0.3, Context = result, memory 10, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Answer
 Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **ตีพิมพ์**
 
 ### B8. ปลั๊กอิน Line Bot (Product Cards) — `nopame/linebot_cards` (fork ของ kevintsai/linebot 0.0.6)

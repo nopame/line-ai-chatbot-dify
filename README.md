@@ -19,7 +19,7 @@
 - **Google Chrome** ที่ติดตั้งส่วนขยาย **Claude in Chrome** และเชื่อมกับ Claude Desktop แล้ว
 - **Gmail** 1 บัญชี (ใช้ล็อกอิน Dify ด้วยปุ่ม Google)
 - **มือถือที่มี LINE** (ใช้ล็อกอิน LINE OA Manager และทดสอบบอท)
-- **OpenRouter API key** พร้อมเครดิต (https://openrouter.ai): key เดียวใช้ทั้งตอบลูกค้า (`openai/gpt-4.1-mini`) และค้นสินค้า (`openai/text-embedding-3-small`) · เปลี่ยนรุ่นได้ที่ `Docs/ค่าตั้งและชุดทดสอบ.md` · ถ้ายังไม่มี ระบบจะพาสร้างพร้อมวงเงิน (วิธีอยู่ใน `.env.example`) แต่การเติมเครดิตต้องทำเอง
+- **OpenRouter API key** พร้อมเครดิต (https://openrouter.ai): key เดียวใช้ทั้งตอบลูกค้า (`openai/gpt-6-luna`) และค้นสินค้า (`openai/text-embedding-3-small`) · เปลี่ยนรุ่นได้ที่ `AI_MODEL` / `EMBEDDING_MODEL` ใน `.env` · ถ้ายังไม่มี ระบบจะพาสร้างพร้อมวงเงิน (วิธีอยู่ใน `.env.example`) แต่การเติมเครดิตต้องทำเอง
 
 ## ทำงานอย่างไร (Claude Desktop + Chrome)
 prompt นี้รันใน **Claude Desktop แท็บ Code** และให้ Claude คุม **Google Chrome ตัวจริงในเครื่อง** ผ่านส่วนขยาย **Claude in Chrome** (ไม่ได้ใช้เบราว์เซอร์ในแอป)
