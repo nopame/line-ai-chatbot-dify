@@ -173,7 +173,7 @@ Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **�
 | Image Prompt | – | **ลบให้ว่าง** (ยังไม่รองรับรูป · ว่าง = ปลั๊กอินไม่ส่งรูปเข้าบอท ลูกค้าส่งรูปมา แอดมินตอบเองในแชท OA) |
 | Markdown to FlexMessage | – | False |
 | Product Card Button Label | – | `ดูสินค้า` (ใช้เมื่อเปิด Show Button) |
-| Product Card Template | – | **`list`** (ข้อความเดียว 5 แถว + ปุ่มดูเพิ่ม · `carousel` = การ์ดเลื่อนข้าง) |
+| Product Card Template | – | **`list`** (ข้อความเดียว 5 แถว + ปุ่มดูเพิ่ม · `carousel` = การ์ดเลื่อนข้าง · `overlay` = การ์ดรูปเต็มแนวตั้ง ชื่อบนแถบทึบ ตั้งแต่ปลั๊กอิน 0.1.5) |
 | List Template Header | – | `ผ้าแนะนำ · {count} รายการ` |
 | Product Card Size | – | `nano` (ใช้กับ carousel · เล็กสุด ~3 ใบต่อจอ · micro ~2.5 ใบ · kilo ~1.3 ใบ · mega ใหญ่) |
 | Product Card "More" Label | – | `ดูเพิ่ม` (ว่าง = ไม่มีปุ่ม/การ์ดดูเพิ่ม) |
