@@ -2,15 +2,15 @@
 
 ชุดไฟล์สำหรับให้ Claude ติดตั้งแชทบอท LINE OA ตอบคำถามสินค้าและบริษัท Jong Stit บน **Dify Cloud (แผนฟรี) + ปลั๊กอิน Line Bot (Product Cards)** ให้อัตโนมัติ ตอบพร้อมการ์ดสินค้า (รูป + ชื่อ + รหัส แตะแล้วเปิดหน้าสินค้า) ไม่ต้องติดตั้งโปรแกรมหรือเขียนโค้ด (~30–40 นาที)
 
-**ถ้า `.env` มีข้อมูลครบ (ใส่ `OPENAI_API_KEY` แล้ว) และล็อกอินครบ 4 เว็บ ระบบทำเองจนจบ ไม่ถามคำถาม** · หยุดให้คุณทำแค่ 2 ครั้ง: วางค่าลับ 3 ค่าในจุดเดียว (~1 นาที · Claude กรอก key/token ลงเว็บเองไม่ได้ตามกฎความปลอดภัย) และทดสอบในมือถือ
+**ถ้า `.env` มีข้อมูลครบ (ใส่ `OPENROUTER_API_KEY` แล้ว) และล็อกอินครบ 4 เว็บ ระบบทำเองจนจบ ไม่ถามคำถาม** · หยุดให้คุณทำแค่ 2 ครั้ง: วางค่าลับ 3 ค่าในจุดเดียว (~1 นาที · Claude กรอก key/token ลงเว็บเองไม่ได้ตามกฎความปลอดภัย) และทดสอบในมือถือ
 
 ## สิ่งที่ต้องมีก่อนเริ่ม
 **ล็อกอินไว้ใน Chrome ก่อนวาง prompt (สำคัญ)**
-1. **บัญชี Google (Gmail)** ที่จะใช้สมัคร Dify (และล็อกอิน OpenAI Platform ถ้าใช้ Google): เปิด https://accounts.google.com แล้วล็อกอินให้เรียบร้อย
+1. **บัญชี Google (Gmail)** ที่จะใช้สมัคร Dify (และล็อกอิน OpenRouter ถ้าใช้ Google): เปิด https://accounts.google.com แล้วล็อกอินให้เรียบร้อย
 2. **LINE Official Account Manager**: เปิด https://manager.line.biz แล้วล็อกอินด้วยบัญชี LINE (ยืนยันในมือถือ) จนเห็นหน้ารายการบัญชี OA · ยังไม่มี LINE Business ID ให้กดสมัครด้วยบัญชี LINE ในหน้านี้ก่อน
 3. **LINE Developers Console**: เปิด https://developers.line.biz/console แล้วล็อกอินด้วยบัญชี LINE เดียวกัน
 4. **Dify**: เปิด https://cloud.dify.ai แล้วล็อกอิน (ปุ่ม Google) จนเห็นหน้าสตูดิโอ · ระบบใช้บัญชีที่ล็อกอินอยู่ (Chrome มีหลายบัญชี Google เสี่ยงเลือกผิด จึงต้องล็อกอินไว้ก่อน)
-5. **ไฟล์ `.env`**: ใส่ `OPENAI_API_KEY` (ช่องอื่นมีค่าเริ่มต้นแล้ว)
+5. **ไฟล์ `.env`**: ใส่ `OPENROUTER_API_KEY` (ช่องอื่นมีค่าเริ่มต้นแล้ว)
 
 ล็อกอินไว้ก่อน ระบบจะทำต่อได้ยาวโดยไม่ต้องหยุดรอ (ถ้า session หมดอายุระหว่างทาง ระบบจะหยุดให้ล็อกอินใหม่)
 
@@ -19,7 +19,7 @@
 - **Google Chrome** ที่ติดตั้งส่วนขยาย **Claude in Chrome** และเชื่อมกับ Claude Desktop แล้ว
 - **Gmail** 1 บัญชี (ใช้ล็อกอิน Dify ด้วยปุ่ม Google)
 - **มือถือที่มี LINE** (ใช้ล็อกอิน LINE OA Manager และทดสอบบอท)
-- **OpenAI API key** พร้อมเครดิต: key เดียวใช้ทั้งตอบลูกค้าและค้นสินค้า (embedding ช่วยให้ค้นภาษาไทยแม่น) · ถ้ายังไม่มี ระบบจะพาสร้างแบบจำกัดสิทธิ์ (วิธีอยู่ใน `.env.example`) แต่การเติมเครดิต/ผูกบัตรต้องทำเอง
+- **OpenRouter API key** พร้อมเครดิต (https://openrouter.ai): key เดียวใช้ทั้งตอบลูกค้า (`openai/gpt-4.1-mini`) และค้นสินค้า (`openai/text-embedding-3-small`) · เปลี่ยนรุ่นได้ที่ `Docs/ค่าตั้งและชุดทดสอบ.md` · ถ้ายังไม่มี ระบบจะพาสร้างพร้อมวงเงิน (วิธีอยู่ใน `.env.example`) แต่การเติมเครดิตต้องทำเอง
 
 ## ทำงานอย่างไร (Claude Desktop + Chrome)
 prompt นี้รันใน **Claude Desktop แท็บ Code** และให้ Claude คุม **Google Chrome ตัวจริงในเครื่อง** ผ่านส่วนขยาย **Claude in Chrome** (ไม่ได้ใช้เบราว์เซอร์ในแอป)
@@ -27,7 +27,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 | ส่วน | ทำอะไร |
 |---|---|
 | Claude Desktop แท็บ Code | รับ prompt · อ่าน/เขียนไฟล์ในโฟลเดอร์ (`Docs/`, `.env`, `dify-state.json`) · ดาวน์โหลด repo นี้ด้วย `curl` |
-| Chrome + Claude in Chrome | Claude เปิดแท็บใน Chrome แล้วกดและกรอกเองใน LINE OA Manager, LINE Developers, Dify, OpenAI Platform |
+| Chrome + Claude in Chrome | Claude เปิดแท็บใน Chrome แล้วกดและกรอกเองใน LINE OA Manager, LINE Developers, Dify, OpenRouter |
 
 **ทำไมใช้ Chrome ตัวจริง:** ใช้การล็อกอิน Google / LINE / Dify ที่มีอยู่ใน Chrome ต่อได้ (ล็อกอินน้อยครั้ง) และตอนต้องล็อกอินหรือยืนยัน คุณทำในหน้าต่าง Chrome เดียวกับที่ Claude ทำงาน เห็นชัดว่ากำลังทำอะไร
 
@@ -58,11 +58,11 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
    | ขั้น | ระบบทำ | คุณทำ |
    |---|---|---|
    | เตรียม | ดาวน์โหลดชุดไฟล์และปลั๊กอินการ์ด สร้าง `.env` | – |
-   | 0 | ตรวจ OpenAI key, เครดิต และการล็อกอิน | ล็อกอินใหม่ถ้า session หมดอายุ |
+   | 0 | ตรวจ OpenRouter key, เครดิต และการล็อกอิน | ล็อกอินใหม่ถ้า session หมดอายุ |
    | 1 | สร้าง LINE OA (ชื่อซ้ำกับของเดิมจะเติมเลขต่อท้าย ไม่แตะ OA เดิม) เปิด Messaging API ตั้งค่าการตอบกลับ ออก token | – |
-   | 2 | ติดตั้งปลั๊กอิน OpenAI และ Line Bot (Product Cards) | – |
+   | 2 | ติดตั้งปลั๊กอิน OpenRouter และ Line Bot (Product Cards) | – |
    | 3 | นำเข้าแอป Chatflow จากไฟล์ DSL | – |
-   | 4 | เปิดแท็บ OpenAI key / endpoint / LINE Developers ให้ | **วางค่าลับ 3 ค่า** แล้วพิมพ์ **"วางแล้ว"** |
+   | 4 | เปิดแท็บ OpenRouter key / endpoint / LINE Developers ให้ | **วางค่าลับ 3 ค่า** แล้วพิมพ์ **"วางแล้ว"** |
    | 5–6 | โมเดลเริ่มต้น สร้างคลังความรู้ ผูกเข้าแอป ทดสอบ แล้ว Publish | – |
    | 7–8 | ตั้ง Webhook ใน LINE แล้ว Verify ตรวจระบบ | – |
    | 9 | ให้ลิงก์แอดเพื่อน / QR | ลองแชทในมือถือ แล้วพิมพ์ **"ผ่าน"** |
@@ -95,7 +95,7 @@ prompt นี้รันใน **Claude Desktop แท็บ Code** และ�
 | `tools/make_dsl.py` | สร้างไฟล์ DSL ของแอป Chatflow (รวมตั้งค่าบอท + system-prompt + ชื่อ/เพศจาก `.env` + ID คลังความรู้) สำหรับนำเข้า Dify |
 | `form-defaults.md` | ค่าที่ต้องกรอกทุกฟอร์ม ทุกช่อง (LINE และ Dify) ใช้เป็นค่าเริ่มต้น |
 | `CHANGELOG.md` | ปัญหาที่เจอจากการติดตั้งจริง สาเหตุ และวิธีแก้ |
-| `.env.example` | แม่แบบไฟล์ค่าลับ (ชื่อ LINE OA, ชื่อบอท, เพศ, OpenAI API key, LINE secret/token) ระบบจะคัดลอกเป็น `.env` ในเครื่อง (ไฟล์จริงไม่ขึ้น GitHub) · ไฟล์ขึ้นต้นด้วยจุดอาจถูกซ่อนในเครื่อง |
+| `.env.example` | แม่แบบไฟล์ค่าลับ (ชื่อ LINE OA, ชื่อบอท, เพศ, OpenRouter API key, LINE secret/token) ระบบจะคัดลอกเป็น `.env` ในเครื่อง (ไฟล์จริงไม่ขึ้น GitHub) · ไฟล์ขึ้นต้นด้วยจุดอาจถูกซ่อนในเครื่อง |
 
 ## ความปลอดภัย
 - **ห้าม commit `.env` หรือ API key / token ใด ๆ** (กันไว้ใน `.gitignore` แล้ว)

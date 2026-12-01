@@ -5,7 +5,7 @@ LINE AI Chatbot – Jong Stit (Dify)
    - LINE Official Account Manager ที่ https://manager.line.biz (ล็อกอินด้วยบัญชี LINE ยืนยันในมือถือ)
    - LINE Developers ที่ https://developers.line.biz/console (บัญชี LINE เดียวกัน)
    - Dify ที่ https://cloud.dify.ai (ปุ่ม Google จนเห็นหน้าสตูดิโอ)
-   - ใส่ OPENAI_API_KEY ใน .env
+   - ใส่ OPENROUTER_API_KEY ใน .env
    ครบแล้วระบบทำเองจนจบ หยุดให้คุณแค่ 2 ครั้ง: วางค่าลับ 3 ค่าในจุดเดียว และทดสอบในมือถือ
 1) สร้างโฟลเดอร์ว่างบน Desktop เช่น "Line AI Chatbot"
 2) เปิดแอป Claude Desktop > แท็บ Code > เลือกโฟลเดอร์นั้น (เชื่อม Claude in Chrome ไว้)
@@ -16,7 +16,7 @@ LINE AI Chatbot – Jong Stit (Dify)
 4) ทำตามที่ Claude บอก (วางค่าลับ / ทดสอบในมือถือ) จนบอทตอบใน LINE พร้อมการ์ดสินค้า
 
 ชื่อ LINE OA / ชื่อบอท / เพศ (ไม่บังคับ): กรอกใน .env บรรทัด LINE_OA_NAME= / BOT_NAME= / BOT_GENDER= · เว้นว่าง = ค่าเริ่มต้น
-OpenAI API key (จำเป็น ใช้ทั้งตอบลูกค้าและค้นสินค้า): วางใน .env หลัง OPENAI_API_KEY= · ถ้ายังไม่มี ระบบจะพาสร้าง วิธีอยู่ใน .env.example
+OpenRouter API key (จำเป็น ใช้ทั้งตอบลูกค้าและค้นสินค้า): วางใน .env หลัง OPENROUTER_API_KEY= · ถ้ายังไม่มี ระบบจะพาสร้าง วิธีอยู่ใน .env.example
 ไฟล์ .env ขึ้นต้นด้วยจุด อาจถูกซ่อนในเครื่อง ให้ Claude เปิดไฟล์ให้ได้
 แก้ข้อมูลบอท: ไฟล์ในโฟลเดอร์ "Docs" · บุคลิกและขอบเขตที่บอทตอบ อยู่ใน Docs/ตั้งค่าบอท.md
 หลังติดตั้งเสร็จ: ดูแชทได้ที่หน้า Logs ของแอปใน Dify

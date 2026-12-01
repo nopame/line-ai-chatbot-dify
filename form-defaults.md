@@ -65,31 +65,28 @@
 - หน้า signin / Marketplace มีแถบคุกกี้ → **Reject All**
 - ตรวจบัญชีที่ล็อกอินจริงที่เมนูมุมล่างซ้าย · มี workspace อยู่แล้วใช้ตัวเดิมได้ (ชื่อเช่น "Dify's Workspace" ไม่ต้องเปลี่ยน) · แผนต้องเป็น **SANDBOX**
 
-### B1. ติดตั้งปลั๊กอิน OpenAI
-หน้า: `https://cloud.dify.ai/plugins?category=discover` (เมนู การผสานรวม → ผู้ให้บริการโมเดล) → การ์ด **OpenAI** (langgenius) → **ติดตั้ง** → ยืนยัน **ติดตั้ง** (รอ ~10 วินาที)
+### B1. ติดตั้งปลั๊กอิน OpenRouter
+หน้า: `https://cloud.dify.ai/plugins?category=discover` (เมนู การผสานรวม → ผู้ให้บริการโมเดล) → ค้น `openrouter` → การ์ด **OpenRouter** (langgenius · รองรับ LLM, text embedding, rerank) → **ติดตั้ง** → ยืนยัน **ติดตั้ง** (รอ ~10 วินาที)
 
-### B2. ใส่ OpenAI API key
-การ์ด OpenAI → **เพิ่มคีย์ API** → เมนูเล็ก → **เพิ่มคีย์ API** → หน้าต่าง "การกำหนดค่าการอนุญาต API"
+### B2. ใส่ OpenRouter API key
+ผู้ให้บริการโมเดล → การ์ด OpenRouter → **เพิ่มคีย์ API** (หรือ ตั้งค่า) → หน้าต่าง "การกำหนดค่าการอนุญาต API"
 
 | ช่อง | บังคับ | ค่าที่ใช้ |
 |---|---|---|
 | ชื่อข้อมูลรับรอง | – | `dify-line-bot` |
-| API Key | ✔ | `.env: OPENAI_API_KEY` (**ผู้ใช้วางเอง**) |
-| Organization | – | เว้นว่าง |
-| API Base URL | – | เว้นว่าง |
-| Validate Model | – | เว้นว่าง (ใช้ค่าเริ่มต้นของ Dify) |
-| API Protocol | – | Responses API (ค่าเริ่มต้น) |
-| Enable request metadata | – | Disabled (ค่าเริ่มต้น) |
+| API Key | ✔ | `.env: OPENROUTER_API_KEY` (**ผู้ใช้วางเอง** · ขึ้นต้น `sk-or-v1-`) |
+| ช่องอื่น | – | ค่าเริ่มต้น |
 
-กด **บันทึก** → Dify ตรวจ key ให้ · เมนูเล็กของการ์ดมีตัวเลือกลำดับ "เครดิต AI / API Key" → เลือก **API Key** (ไม่ใช้เครดิตของ Dify)
+กด **บันทึก** → Dify ตรวจ key ให้ (จุดเขียว + ชื่อ credential บนการ์ด)
+*(ยังไม่ได้ทดสอบติดตั้งจริงด้วย OpenRouter · ถ้าหน้าจอมีช่องต่างจากนี้ ให้ใช้ค่าเริ่มต้นและบันทึกช่องจริงเพิ่มที่นี่)*
 
 ### B3. โมเดลเริ่มต้นของระบบ
 หน้า ผู้ให้บริการโมเดล → ปุ่ม **การตั้งค่าโมเดลระบบ** (มุมขวาบน) → หน้าต่าง Default Model Settings · ในแต่ละ dropdown พิมพ์ค้นชื่อรุ่นได้
 
 | ช่อง | ค่าที่ใช้ |
 |---|---|
-| แบบจำลองการให้เหตุผลของระบบ (System Reasoning Model) | `gpt-4.1-mini` (`ai_model`) |
-| โมเดลการฝัง (Embedding Model) | `text-embedding-3-small` (`embedding_model`) |
+| แบบจำลองการให้เหตุผลของระบบ (System Reasoning Model) | `openai/gpt-4.1-mini` (`ai_model` · ผู้ให้บริการ OpenRouter) |
+| โมเดลการฝัง (Embedding Model) | `openai/text-embedding-3-small` (`embedding_model` · OpenRouter) |
 | จัดอันดับโมเดลใหม่ (Rerank) | เว้น |
 | Speech-to-Text / Text-to-Speech | เว้น |
 
@@ -107,7 +104,7 @@
 | แทนที่ช่องว่าง/บรรทัดใหม่ต่อเนื่อง | ✔ (ค่าเริ่มต้น) | |
 | ลบ URL และอีเมล | ✘ (ค่าเริ่มต้น) | **ห้ามติ๊ก** ลิงก์สินค้าจะหาย |
 | โหมดดัชนี | คุณภาพสูง (High Quality) | |
-| โมเดลการฝัง | `text-embedding-3-small` | |
+| โมเดลการฝัง | `openai/text-embedding-3-small` (OpenRouter) | |
 | การค้นคืน | ไฮบริด → คะแนนถ่วงน้ำหนัก ความหมาย 0.7 / คำ 0.3 | |
 | Top K | `8` | |
 | เกณฑ์คะแนน | ปิด | |
@@ -150,7 +147,7 @@
 ### B7. Chatflow (นำเข้า DSL)
 สร้างไฟล์: `python3 tools/make_dsl.py <ID คลังสินค้า> <ID คลังเอกสาร>` (ID ดูจาก URL `/datasets/<id>/…`) → ได้ `jong-stit-line-bot.yml` · ยังไม่มีคลัง: `python3 tools/make_dsl.py - -` (นำเข้าแอปก่อนเพื่อให้เลือกใน endpoint ได้ แล้วนำเข้าทับเมื่อมีคลัง)
 สตูดิโอ (`/apps`) → **นำเข้าแอป** → จากไฟล์ → อัปโหลด → **สร้าง** · แก้ภายหลัง: ⋯ ข้างชื่อแอป → **นำเข้า DSL** (ทับของเดิม) → ในหน้าดูตัวอย่างกด ↻ เริ่มบทสนทนาใหม่
-ค่าที่ไฟล์ตั้งให้: Start (`displayName` ข้อความ, `image` ไฟล์รูป ไม่บังคับ) → Knowledge Retrieval (2 คลัง, query = sys.query, Top K 10, ถ่วงน้ำหนัก 0.7/0.3) → LLM (`gpt-4.1-mini`, temperature 0.3, Context = result, memory 10, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Answer
+ค่าที่ไฟล์ตั้งให้: Start (`displayName` ข้อความ, `image` ไฟล์รูป ไม่บังคับ) → Clean Query → Knowledge Retrieval (2 คลัง, Top K 15, ถ่วงน้ำหนัก 0.7/0.3) → Filter Shown → LLM (OpenRouter `openai/gpt-4.1-mini`, temperature 0.3, Context = result, memory 10, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Answer
 Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **ตีพิมพ์**
 
 ### B8. ปลั๊กอิน Line Bot (Product Cards) — `nopame/linebot_cards` (fork ของ kevintsai/linebot 0.0.6)
@@ -169,7 +166,9 @@ Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **�
 | Image Prompt | – | `ช่วยดูผ้าในรูปนี้ แล้วแนะนำผ้าที่ใกล้เคียง` |
 | Markdown to FlexMessage | – | False |
 | Product Card Button Label | – | `ดูสินค้า` (ใช้เมื่อเปิด Show Button) |
-| Product Card Size | – | `micro` (~2.5 ใบต่อจอ · nano เล็กสุด · kilo ~1.3 ใบ · mega ใหญ่) |
+| Product Card Size | – | `nano` (เล็กสุด ~3 ใบต่อจอ · micro ~2.5 ใบ · kilo ~1.3 ใบ · mega ใหญ่) |
+| Product Card "More" Label | – | `ดูเพิ่ม` (ว่าง = ไม่มีการ์ดดูเพิ่ม) |
+| Product Card "More" Message | – | `ดูเพิ่ม: {query}` |
 | Show Spec on Product Cards | – | False (ซ่อน gsm/หน้ากว้าง) |
 | Show Button on Product Cards | – | False (แตะที่การ์ดเปิดหน้าสินค้าแทน) |
 | Debug Mode | – | False |
@@ -178,14 +177,17 @@ Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **�
 | Display Name Variable | – | `displayName` (ค่าเริ่มต้น) |
 | App | ✔ | Jong Stit LINE Bot (ต้อง Publish แล้ว) · พารามิเตอร์แอปที่เด้งขึ้นมาเว้นว่าง |
 
-ปุ่มบันทึกแปลว่า **"ประหยัด"** · **Claude กรอก Channel Secret / Token เองไม่ได้** (กฎความปลอดภัย ใช้กับ Claude Desktop ด้วย) → กรอกช่องอื่นให้ครบ เปิดแท็บ LINE Developers ไว้ แล้วหยุดให้ผู้ใช้วาง (รวมในจุดหยุดเดียวกับ OpenAI key · prompt ขั้น 4)
+ปุ่มบันทึกแปลว่า **"ประหยัด"** · **Claude กรอก Channel Secret / Token เองไม่ได้** (กฎความปลอดภัย ใช้กับ Claude Desktop ด้วย) → กรอกช่องอื่นให้ครบ เปิดแท็บ LINE Developers ไว้ แล้วหยุดให้ผู้ใช้วาง (รวมในจุดหยุดเดียวกับ OpenRouter key · prompt ขั้น 4)
 หลังบันทึก: Webhook URL = บรรทัด POST ของ endpoint (`https://<id>.ai-plugin.io/`) · อัปเกรดปลั๊กอินเวอร์ชันใหม่ → endpoint และ URL คงเดิม
 
 ### B9. รูปแบบการ์ดในคำตอบของบอท
-LLM ปิดท้ายคำตอบด้วย (กำหนดใน `Docs/system-prompt.txt`):
+LLM เขียนแค่รหัสสินค้า (กำหนดใน `Docs/system-prompt.txt`):
 ````
 ```cards
-[{"name": "...", "code": "...", "spec": "...", "url": "https://...", "image": "https://....jpg"}]
+{"codes": ["P235", "P293G", "P368", "P237-PC7322", "P301"], "more": "ผ้าโปโล"}
 ```
 ````
-ปลั๊กอินตัดบล็อกออกจากข้อความ แล้วส่งเป็น Flex carousel (สูงสุด 10 ใบ · ใช้เฉพาะลิงก์ https · รูปต้องเป็น JPG/PNG) · JSON ผิด → ส่งข้อความอย่างเดียว · ดูคำตอบดิบได้ในหน้า **บันทึก** (Logs) ของแอป
+แล้ว node **Build Cards** (Code ใน Chatflow) เติมชื่อ รูป ลิงก์ (ไทย/อังกฤษตามภาษาลูกค้า) จากผลค้นคลังจริง · ตัดรหัสที่ไม่มีจริงทิ้ง · เติมให้ครบ 5 จากผลค้น · ได้บล็อก `{"items":[...], "more": "..."}` ส่งให้ปลั๊กอิน
+ปลั๊กอินแปลงเป็น Flex carousel 5 ใบ + การ์ด "ดูเพิ่ม" ท้ายสุด (แตะแล้วส่งข้อความ `ดูเพิ่ม: <หัวข้อ>`) · ชื่อสินค้า 1 บรรทัด ยาวเกินขึ้น "..."
+กดดูเพิ่ม: node **Filter Shown** ตัดสินค้าที่เคยแสดงในบทสนทนา (ตัวแปร conversation `shown_codes` ที่ node **Collect Codes** + **Save Shown** จดไว้) ออกจากผลค้นก่อนส่งให้ LLM → ไม่ซ้ำแน่นอน
+ดูคำตอบดิบได้ในหน้า **บันทึก** (Logs) ของแอป
