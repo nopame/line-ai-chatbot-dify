@@ -24,6 +24,11 @@ PROVIDERS={'openrouter':'langgenius/openrouter/openrouter','openai':'langgenius/
 PROVIDER=PROVIDERS.get(CFG.get('ai_provider','OpenRouter').strip().lower(),'langgenius/openrouter/openrouter')
 AI_MODEL=env.get('AI_MODEL') or CFG.get('ai_model') or 'openai/gpt-6-luna'
 EMB_MODEL=env.get('EMBEDDING_MODEL') or CFG.get('embedding_model') or 'openai/text-embedding-3-small'
+# รุ่นแบบคิดก่อนตอบ: ลดการคิดให้ต่ำสุดและซ่อนความคิด ไม่งั้นบล็อก <think> หลุดถึงลูกค้า (CHANGELOG 15 ธ.ค. 2569)
+# ใส่เฉพาะรุ่นที่ตรวจกับปลั๊กอิน OpenRouter แล้ว (แต่ละรุ่นรับค่าไม่เท่ากัน เช่น haiku ไม่มี none · gpt-4.1-mini ไม่มีช่องนี้)
+REASONING={'openai/gpt-6-luna':'none','anthropic/claude-haiku-5.5':'low'}
+PARAMS={'temperature':0.3}
+if AI_MODEL in REASONING: PARAMS.update({'reasoning_effort':REASONING[AI_MODEL],'exclude_reasoning_tokens':True})
 
 bot=open(docs+'ตั้งค่าบอท.md',encoding='utf-8').read().splitlines()
 # ตัดบรรทัดคำอธิบายสำหรับคน (บรรทัด 2-3 และย่อหน้าในวงเล็บที่อธิบาย .env)
@@ -79,7 +84,7 @@ def parse(content):
 
 
 def main(text: str, result: list, shown: str, query: str) -> dict:
-    text = text or ''
+    text = re.sub(r'<think>.*?</think>', '', text or '', flags=re.S).strip()
     m = BLOCK.search(text)
     if not m:
         return {'text': text}
@@ -264,7 +269,7 @@ dsl={
       'query_variable_selector':[S,'sys.query'],'dataset_ids':KB,'retrieval_mode':'multiple',
       'multiple_retrieval_config':{'top_k':12,'score_threshold':None,'reranking_enable':False,'reranking_mode':'weighted_score','weights':KR_WEIGHTS}}),
     nodey(L,980,420,{'type':'llm','title':'LLM','desc':'','selected':False,
-      'model':{'provider':PROVIDER,'name':AI_MODEL,'mode':'chat','completion_params':{'temperature':0.3}},
+      'model':{'provider':PROVIDER,'name':AI_MODEL,'mode':'chat','completion_params':PARAMS},
       'prompt_template':[{'id':'sys-1','role':'system','text':system}],
       'context':{'enabled':True,'variable_selector':[K,'result']},
       'memory':{'window':{'enabled':True,'size':10},'query_prompt_template':'{{#sys.query#}}','role_prefix':{'user':'','assistant':''}},
@@ -286,4 +291,4 @@ def sp_(d,s):
 D.add_representer(str,sp_)
 out=sys.argv[3] if len(sys.argv)>3 else os.path.join(ROOT,'jong-stit-line-bot.yml')
 yaml.dump(dsl,open(out,'w',encoding='utf-8'),Dumper=D,allow_unicode=True,sort_keys=False,width=10000)
-print(out,len(system))
+print(out,len(system),AI_MODEL,PARAMS)

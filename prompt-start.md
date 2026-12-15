@@ -12,7 +12,7 @@
 
 ```
 เตรียมติดตั้ง LINE AI Chatbot ของ Jong Stit ในโฟลเดอร์ที่เปิดอยู่นี้ (ยังไม่ต้องติดตั้ง)
-1. ถ้ายังไม่มี prompt-dify.md: curl -L -o repo.zip https://github.com/nopame/line-ai-chatbot-dify/archive/refs/heads/main.zip → แตกไฟล์ (tar -xf หรือ unzip) → ย้ายเนื้อหาขึ้นมาไว้ในโฟลเดอร์นี้โดยไม่ทับไฟล์ที่มีอยู่ (เช่น .env) → ลบ zip และโฟลเดอร์ที่แตก · ตรวจว่ามี prompt-dify.md, Docs/, tools/
+1. ถ้ายังไม่มี prompt-dify.md: curl -L -o repo.zip https://github.com/nopame/line-ai-chatbot-dify/archive/refs/heads/main.zip (Windows ถ้า curl เขียนไฟล์ไม่ได้ ใช้ PowerShell Invoke-WebRequest -OutFile) → แตกไฟล์ (tar -xf หรือ unzip) → ย้ายเนื้อหาขึ้นมาไว้ในโฟลเดอร์นี้โดยไม่ทับไฟล์ที่มีอยู่ (เช่น .env) → ลบ zip และโฟลเดอร์ที่แตก · ตรวจว่ามี prompt-dify.md, Docs/, tools/
 2. รัน python3 tools/setup_check.py env (บน Windows อาจเป็น python หรือ py) → ได้ไฟล์ .env (ไม่มีจะสร้างจาก .env.example · มีแล้วไม่ทับ) · ห้ามเปิดดู .env ทั้งไฟล์
 3. เปิดไฟล์ .env ให้ฉันในโปรแกรมแก้ข้อความ (Mac: open -e .env · Windows: notepad .env)
 4. ในเบราว์เซอร์ในแอป Claude Desktop (ไม่ใช้ Chrome) เปิดแท็บค้างไว้: https://cloud.dify.ai · https://manager.line.biz · https://developers.line.biz/console · Dify ยังไม่ล็อกอิน → กด "Continue with Google" แล้วเลือกบัญชี GOOGLE_EMAIL ใน .env (ว่าง = บัญชีที่ล็อกอินอยู่) กดดำเนินการต่อเองทันที · หยุดให้ฉันเฉพาะเมื่อ Google ขอรหัสผ่าน/2FA (ห้ามพิมพ์รหัสผ่านแทนฉัน)
@@ -20,7 +20,7 @@
 ```
 
 ## ชุดที่ 2 · ติดตั้งอัตโนมัติจนจบ (~35–50 นาที)
-ส่งหลังใส่ key ใน `.env` และบันทึกแล้ว · ใช้แชทเดิมต่อได้เลย
+ส่งหลังใส่ key ใน `.env` และบันทึกแล้ว · ใช้แชทเดิมต่อได้เลย · ระหว่างทางระบบหยุดให้คุณทำเอง 3 ครั้ง (กล่อง 🔴): วาง key + เลือกไฟล์ → วางค่าลับ LINE → ส่ง "สวัสดี" ใน LINE
 
 ```
 ติดตั้ง LINE AI Chatbot ของ Jong Stit ให้ฉันอัตโนมัติจนจบ ในโฟลเดอร์ที่เปิดอยู่นี้

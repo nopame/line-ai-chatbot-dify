@@ -1,6 +1,6 @@
 # ค่ากรอกฟอร์ม (ค่าเริ่มต้นของทุกหน้าจอที่ระบบติดตั้งต้องกรอก)
 
-ไฟล์นี้บันทึกจากการติดตั้งจริง (30 พ.ย. 2569 · ปรับ 1 ธ.ค. 2569: OpenRouter, เอกสารบริษัทไฟล์เดียว, การ์ดแบบรายการ, webhook ผ่าน API) · `prompt-dify.md` ใช้ค่าในไฟล์นี้เป็นค่าเริ่มต้นเวลากรอกฟอร์ม
+ไฟล์นี้บันทึกจากการติดตั้งจริง (30 พ.ย. 2569 · ปรับ 1 ธ.ค. 2569: OpenRouter, เอกสารบริษัทไฟล์เดียว, การ์ดแบบรายการ, webhook ผ่าน API · ปรับ 15 ธ.ค. 2569: เมนู Dify แบบใหม่, ผู้ใช้เลือกไฟล์เอง, ค่าลับ LINE คัดลอกจาก LINE Developers, ชุดคำสั่ง B10) · `prompt-dify.md` ใช้ค่าในไฟล์นี้เป็นค่าเริ่มต้นเวลากรอกฟอร์ม
 แก้ค่าในคอลัมน์ "ค่าที่ใช้" ได้ · ค่าที่เขียนว่า `.env: XXX` ให้อ่านจากไฟล์ `.env` · ค่าลับ (key/token) ระบบไม่กรอกเอง ต้องให้ผู้ใช้วาง
 
 ---
@@ -53,23 +53,37 @@
 | Channel access token (long-lived) | ยังไม่มี → **Issue** → ยืนยัน **Issue** · มีแล้ว → ใช้ตัวเดิม (ห้าม Reissue) |
 | Channel secret | อยู่แท็บ Basic settings (และหน้า Messaging API ใน OA Manager) |
 
-ระบบอ่าน token และ secret จากหน้าจอแล้วบันทึกลง `.env` ด้วย `python3 tools/setup_check.py set <NAME>` (ส่งค่าทาง stdin ไม่แสดงในแชท) · ตรวจด้วย `setup_check.py line-info`
+ระบบ**ไม่อ่าน**ค่าทั้งสองจากหน้าจอ (ระบบความปลอดภัยปฏิเสธ) · ผู้ใช้คัดลอกเองแล้ววางใน Dify (prompt A4) · Channel secret = 32 ตัวอักษร · token ~172 ตัวอักษร · ผู้ใช้จะเก็บลง `.env` เองด้วยก็ได้ แล้วใช้ `setup_check.py line-info` / `line-webhook` ได้
 
 ### A6. Webhook (หลังได้ URL จาก Dify)
-ทางหลัก: `python3 tools/setup_check.py line-webhook <URL>` (ตั้ง URL ผ่าน LINE API แล้วทดสอบ ลองซ้ำ 3 ครั้ง) → หน้าเดียวกับ A5 เปิด **Use webhook**
-ทางสำรอง (ไม่มี python): หน้าเดียวกับ A5 → Webhook settings → Edit → วาง URL → Update → **Verify** (ต้อง Success · ครั้งแรกมัก timeout รอ 5 วินาทีกดใหม่) → เปิด **Use webhook**
+ทางเลือก (ผู้ใช้ใส่ token ใน `.env` เอง): `python3 tools/setup_check.py line-webhook <URL>` → หน้าเดียวกับ A5 เปิด **Use webhook**
+ทางหลัก: หน้าเดียวกับ A5 → Webhook settings → Edit → วาง URL → Update → **Verify** (ต้อง Success · ครั้งแรกมัก timeout รอ 5 วินาทีกดใหม่) → เปิด **Use webhook**
 
 ---
 
 ## B. Dify
 
 ### B0. ก่อนเริ่ม
+- **ชื่อเมนู (Dify ธ.ค. 2569 · UI อังกฤษ):**
+
+| ไทย (เดิม) | อังกฤษ (ปัจจุบัน) | URL |
+|---|---|---|
+| การผสานรวม → ผู้ให้บริการโมเดล | Integrations → Model Provider | `/integrations/model-provider` |
+| การผสานรวม → การเพิ่ม | Integrations → Extension | `/integrations/extension` |
+| สตูดิโอ | Studio | `/apps` |
+| คลังความรู้ | Knowledge | `/datasets` · สร้าง `/datasets/create` |
+| การทดสอบการดึงข้อมูล | Retrieval Testing | `/datasets/<id>/hitTesting` |
+| ดูตัวอย่าง | Preview | ในหน้าแอป |
+| ตีพิมพ์ → เผยแพร่การอัปเดต | Publish → Publish Update | ในหน้าแอป |
+| บันทึก (ของแอป) | Logs | ในหน้าแอป |
+| บันทึก / "ประหยัด" (ปุ่ม) | Save | – |
+
 - **ล็อกอิน Dify ไว้ก่อนรัน prompt** (เหมือน Google และ LINE) · หน้าเลือกบัญชี Google มีหลายบัญชี เสี่ยงเลือกผิด
 - หน้า signin / Marketplace มีแถบคุกกี้ → **Reject All**
 - ตรวจบัญชีที่ล็อกอินจริงที่เมนูมุมล่างซ้าย · มี workspace อยู่แล้วใช้ตัวเดิมได้ (ชื่อเช่น "Dify's Workspace" ไม่ต้องเปลี่ยน) · แผนต้องเป็น **SANDBOX**
 
 ### B1. ติดตั้งปลั๊กอิน OpenRouter
-หน้า: `https://cloud.dify.ai/plugins?category=discover` (เมนู การผสานรวม → ผู้ให้บริการโมเดล) → ค้น `openrouter` → การ์ด **OpenRouter** (langgenius · รองรับ LLM, text embedding, rerank) → **ติดตั้ง** → ยืนยัน **ติดตั้ง** (รอ ~10 วินาที)
+หน้า: `https://cloud.dify.ai/plugins?category=discover` (เมนู การผสานรวม → ผู้ให้บริการโมเดล) → ค้น `openrouter` → การ์ด **OpenRouter** (langgenius · รองรับ LLM, text embedding, rerank) → ชี้เมาส์ที่การ์ดก่อน → **ติดตั้ง** (Install) → ยืนยัน **ติดตั้ง** (รอ ~10 วินาที)
 
 ### B2. ใส่ OpenRouter API key
 ผู้ให้บริการโมเดล → การ์ด OpenRouter → **เพิ่มคีย์ API** (หรือ ตั้งค่า) → หน้าต่าง "การกำหนดค่าการอนุญาต API"
@@ -81,7 +95,7 @@
 | ช่องอื่น | – | ค่าเริ่มต้น |
 
 กด **บันทึก** → Dify ตรวจ key ให้ (จุดเขียว + ชื่อ credential บนการ์ด)
-*(ยังไม่ได้ทดสอบติดตั้งจริงด้วย OpenRouter · ถ้าหน้าจอมีช่องต่างจากนี้ ให้ใช้ค่าเริ่มต้นและบันทึกช่องจริงเพิ่มที่นี่)*
+*(ติดตั้งจริงผ่านแล้ว 15 ธ.ค. 2569 · ปลั๊กอิน OpenRouter 0.4.0)*
 
 ### B3. โมเดลเริ่มต้นของระบบ
 หน้า ผู้ให้บริการโมเดล → ปุ่ม **การตั้งค่าโมเดลระบบ** (มุมขวาบน) → หน้าต่าง Default Model Settings · ในแต่ละ dropdown พิมพ์ค้นชื่อรุ่นได้
@@ -149,10 +163,10 @@
 ผ่านเมื่อ ≥ 7/8 · (ตั้งแต่ 1 ธ.ค. คำถามที่พบบ่อยย้ายจาก `system-prompt.txt` มาอยู่ในคลังเอกสาร)
 
 ### B7. Chatflow (นำเข้า DSL)
-สร้างไฟล์: `python3 tools/make_dsl.py <ID คลังสินค้า> <ID คลังเอกสาร> dsl-app.yml` (ID ดูจาก URL `/datasets/<id>/…`) · ยังไม่มีคลัง: `python3 tools/make_dsl.py - - dsl-nokb.yml` (นำเข้าแอปก่อนเพื่อให้เลือกใน endpoint ได้ แล้วนำเข้าทับเมื่อมีคลัง · แอปและ endpoint คงเดิม)
+สร้างไฟล์: `python3 tools/make_dsl.py <ID คลังสินค้า> <ID คลังเอกสาร> dsl-app.yml` (ID ดูจาก URL `/datasets/<id>/…`) · ยังไม่มีคลัง: `python3 tools/make_dsl.py - - dsl-nokb.yml` (นำเข้าแอปก่อน แล้วเลือกคลังในโหนดทางหน้าเว็บ: Knowledge Retrieval = 2 คลัง · Retrieve More = คลังสินค้า · **Publish ไม่ได้จนกว่าจะมีคลัง**)
 สตูดิโอ (`/apps`) → **นำเข้าแอป** → จากไฟล์ → อัปโหลด → **สร้าง** · แก้ภายหลัง: ⋯ ข้างชื่อแอป → **นำเข้า DSL** (ทับของเดิม) → ในหน้าดูตัวอย่างกด ↻ เริ่มบทสนทนาใหม่
 ค่าที่ไฟล์ตั้งให้: Start (`displayName` ข้อความ · ไม่มีตัวแปรรูป: ยังไม่รองรับรูปจากลูกค้า) → IF/ELSE "ดูเพิ่ม?" (ข้อความขึ้นต้น "ดูเพิ่ม" หรือ "More:")
-- ไม่ใช่: Knowledge Retrieval (2 คลัง, Top K 12, ถ่วงน้ำหนัก 0.7/0.3) → LLM (OpenRouter `AI_MODEL` ค่าเริ่มต้น `openai/gpt-6-luna`, temperature 0.3, Context = result, memory 10, Vision ปิด, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Build Cards → Collect Codes → Save Shown → Answer
+- ไม่ใช่: Knowledge Retrieval (2 คลัง, Top K 12, ถ่วงน้ำหนัก 0.7/0.3) → LLM (OpenRouter `AI_MODEL` ค่าเริ่มต้น `openai/gpt-6-luna`, temperature 0.3, Reasoning Effort ต่ำสุด + Hide the thought process = True ในรุ่นที่มีช่องนี้ (gpt-6-luna = none · claude-haiku-5.5 = low · gpt-4.1-mini ไม่มี), Context = result, memory 10, Vision ปิด, SYSTEM = ตั้งค่าบอท + system-prompt + `<context>`) → Build Cards → Collect Codes → Save Shown → Answer
 - ใช่: Clean Query → Retrieve More (คลังสินค้า Top K 50 · Dify จำกัดจริงที่ 10) → Next Page (5 รายการถัดไป จากผลค้น + รายการสินค้าที่ฝังในแอป · ไม่ใช้ AI) → Save Shown (More) → Answer (More)
 - ตัวแปรบทสนทนา `shown_codes` (รหัสที่แสดงแล้ว · ล้างเมื่อเปลี่ยนหัวข้อ)
 Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **ตีพิมพ์**
@@ -165,8 +179,8 @@ Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **�
 | ช่อง | บังคับ | ค่าที่ใช้ |
 |---|---|---|
 | Endpoint Name | ✔ | `jongstit-line-cards` |
-| Channel Secret | ✔ | **ผู้ใช้วางเอง** (LINE Developers → channel → Basic settings) |
-| Channel Access Token | ✔ | **ผู้ใช้วางเอง** (แท็บ Messaging API ล่างสุด) |
+| Channel Secret | ✔ | **ผู้ใช้วางเอง** (LINE Developers → channel → Basic settings) · **32 ตัวอักษร** |
+| Channel Access Token | ✔ | **ผู้ใช้วางเอง** (แท็บ Messaging API ล่างสุด) · **~172 ตัวอักษร** · ถ้ายาว 32 = วาง secret ผิดช่อง บอทจะเงียบใน LINE |
 | Dify API Key | – | เว้นว่าง |
 | Dify API URL | – | `https://api.dify.ai/v1` (ค่าเริ่มต้น) |
 | Image Variable Name | – | ค่าเริ่มต้น (ไม่ใช้) |
@@ -186,7 +200,7 @@ Publish: ปุ่ม **ตีพิมพ์** มุมขวาบน → **�
 | Display Name Variable | – | `displayName` (ค่าเริ่มต้น) |
 | App | ✔ | Jong Stit LINE Bot (ต้อง Publish แล้ว) · พารามิเตอร์แอปที่เด้งขึ้นมาเว้นว่าง |
 
-ปุ่มบันทึกแปลว่า **"ประหยัด"** · **Claude กรอก Channel Secret / Token เองไม่ได้** (กฎความปลอดภัย ใช้กับ Claude Desktop ด้วย) → กรอกช่องอื่นให้ครบ เปิดไฟล์ `.env` ไว้ให้ผู้ใช้คัดลอก แล้วหยุดให้ผู้ใช้วาง (รวมในจุดหยุดเดียวกับ OpenRouter key · prompt A4)
+ปุ่มบันทึกแปลว่า **"ประหยัด"** · **Claude กรอก Channel Secret / Token เองไม่ได้** (กฎความปลอดภัย ใช้กับ Claude Desktop ด้วย) → กรอกช่องอื่นให้ครบ เปิดหน้า LINE Developers ไว้ให้ผู้ใช้คัดลอก แล้วหยุดให้ผู้ใช้วาง (prompt A4) · หลังวางตรวจความยาวด้วย B10 ข้อ 2
 หลังบันทึก: Webhook URL = บรรทัด POST ของ endpoint (`https://<id>.ai-plugin.io/`) · อัปเกรดปลั๊กอินเวอร์ชันใหม่ → endpoint และ URL คงเดิม
 
 ### B9. รูปแบบการ์ดในคำตอบของบอท
@@ -200,3 +214,37 @@ LLM เขียนแค่รหัสสินค้า (กำหนดใ�
 ปลั๊กอินแปลงเป็น Flex ตาม Product Card Template: **list** = ข้อความเดียว หัว "ผ้าแนะนำ · 5 รายการ" + 5 แถว (รูป 48px · ชื่อ 1 บรรทัด ยาวเกินขึ้น "..." · "รหัส · gsm") + ปุ่ม "ดูเพิ่ม" (แตะแล้วส่ง `ดูเพิ่ม: <หัวข้อ>`) · carousel = การ์ด 5 ใบ + การ์ดดูเพิ่ม
 กดดูเพิ่ม: ไม่ผ่าน LLM · node **Next Page** เลือก 5 รายการถัดไปที่ไม่อยู่ใน `shown_codes` จากผลค้น แล้วต่อด้วยรายการสินค้าที่ฝังในแอป (ประเภทเดียวกันก่อน) → ดูได้เรื่อย ๆ ไม่ซ้ำ จนหมด (หมดแล้วไม่มีปุ่มดูเพิ่ม)
 ดูคำตอบดิบได้ในหน้า **บันทึก** (Logs) ของแอป
+
+### B10. ชุดคำสั่งตรวจและทดสอบเร็ว (รันในแท็บ cloud.dify.ai ที่ล็อกอินแล้ว)
+ใช้แทนการกดทีละหน้า · ทดสอบใช้ได้จริง 15 ธ.ค. 2569 · API ภายในของ Dify อาจเปลี่ยน ถ้าใช้ไม่ได้ให้กลับไปทำทางหน้าเว็บ · **ห้ามแสดงค่าลับ แสดงได้แค่ความยาว** · คำสั่งหมดเวลาที่ ~45 วินาที
+
+1. ตัวช่วย (วางครั้งเดียวต่อหน้า รีเฟรชแล้ววางใหม่):
+```js
+window.dj = async (u, body) => { const c = (document.cookie.match(/(?:^|; )(?:__Host-)?csrf_token=([^;]+)/) || [])[1] || '';
+  const r = await fetch('/console/api' + u, { method: body ? 'POST' : 'GET', credentials: 'include', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': c }, body: body && JSON.stringify(body) });
+  if (!r.ok) throw new Error('HTTP ' + r.status); return r; }; 'ok'
+```
+2. ตรวจ endpoint: ค่าลับถูกช่องหรือไม่ (secretLen 32 · tokenLen > 100):
+```js
+(await (await dj('/workspaces/current/endpoints/list?page=1&page_size=50')).json()).endpoints.map(e => ({ name: e.name, enabled: e.enabled, hook: e.hook_id, app: e.settings.app?.app_id, template: e.settings.card_template, secretLen: (e.settings.channel_secret || '').length, tokenLen: (e.settings.channel_access_token || '').length }))
+```
+3. Retrieval Testing (เว้น 6.5 วินาทีต่อคำ รันเบื้องหลัง แล้วอ่าน `[rtDone, rt]` ทีหลัง):
+```js
+window.rt = []; window.rtDone = false; (async () => { const P = '<ID คลังสินค้า>', D = '<ID คลังเอกสาร>';
+  for (const [id, q] of [[P,'ผ้าทำเสื้อโปโล'],[P,'ผ้าห่มเด็ก'],[P,'fleece'],[P,'ผ้ารีไซเคิล'],[P,'P235'],[D,'เวลาทำการ เบอร์ติดต่อฝ่ายขาย'],[D,'สมัครงานฝ่ายผลิต'],[D,'มีใบรับรองอะไรบ้าง']]) {
+    try { const j = await (await dj(`/datasets/${id}/hit-testing`, { query: q })).json(); rt.push([q, j.records.slice(0, 3).map(x => x.segment.content.slice(0, 70))]); } catch (e) { rt.push([q, String(e)]); }
+    await new Promise(r => setTimeout(r, 6500)); } rtDone = true; })(); 'started'
+```
+4. ถามบอทแบบ Preview (ได้ `{ans, cid, sec, err}` · คุยต่อในบทสนทนาเดิมส่ง `cid` · หลายข้อให้รันเบื้องหลังแบบข้อ 3 เว้น 6 วินาที):
+```js
+window.ask = async (q, cid = '') => { const t = performance.now(); const r = await dj('/apps/<app id>/advanced-chat/workflows/draft/run', { query: q, inputs: { displayName: 'ทดสอบ' }, conversation_id: cid, files: [] });
+  let ans = '', fin = null, err = null; for (const l of (await r.text()).split('\n')) { if (!l.startsWith('data:')) continue; let e; try { e = JSON.parse(l.slice(5)); } catch { continue; }
+    if (e.conversation_id) cid = e.conversation_id; if (e.event === 'message') ans += e.answer || ''; if (e.event === 'workflow_finished') { fin = e.data?.outputs?.answer; err = e.data?.error || err; } if (e.event === 'error') err = e.message; }
+  return { ans: fin || ans, cid, sec: Math.round((performance.now() - t) / 100) / 10, err }; }; await ask('สวัสดีครับ')
+```
+5. ข้อความจาก LINE ล่าสุดถึง Dify หรือไม่ (ใช้ตอนบอทเงียบ):
+```js
+const A = '/apps/<app id>', out = []; for (const c of (await (await dj(A + '/chat-conversations?page=1&limit=5&sort_by=-updated_at')).json()).data) for (const m of (await (await dj(`${A}/chat-messages?conversation_id=${c.id}&limit=10`)).json()).data) out.push([new Date(m.created_at * 1000).toLocaleString('en-GB'), m.query, (m.answer || '').slice(0, 60), m.status, m.error]); out
+```
+(ดูเวลาของแต่ละข้อความ ไม่ใช่เวลาของบทสนทนา · LINE รวมทุกข้อความของคนเดียวกันไว้บทสนทนาเดียว)
+มีข้อความเวลาตรงกับที่ส่งและมีคำตอบ แต่ LINE เงียบ = Channel access token ผิด · ไม่มีรายการ = webhook ไม่ถึง Dify

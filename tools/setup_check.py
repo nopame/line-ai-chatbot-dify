@@ -174,6 +174,12 @@ def cmd_set(arg):
         if not value:
             say('FAIL', f'ไม่ได้รับค่า {arg}')
             return 1
+        if arg == 'LINE_CHANNEL_SECRET' and len(value) != 32:
+            say('FAIL', f'{arg} ต้องยาว 32 ตัวอักษร (ได้ {len(value)}) → น่าจะคัดลอกผิดค่า ไม่ได้บันทึก')
+            return 1
+        if arg == 'LINE_CHANNEL_ACCESS_TOKEN' and len(value) < 100:
+            say('FAIL', f'{arg} ต้องยาวกว่า 100 ตัวอักษร (ได้ {len(value)}) → ถ้าได้ 32 คือ Channel secret ไม่ได้บันทึก')
+            return 1
         write_value(arg, value)
         say('OK', f'{arg} {mask(value)} บันทึกลง .env แล้ว')
     return 0
